@@ -112,8 +112,10 @@ p{margin:.35em 0}
 @media(prefers-reduced-motion:reduce){.venue-switch-indicator,.venue-switch-option{transition:none}.venue-combined-card{animation:none}}
 .sched{list-style:none;margin:14px 0 0;padding:0;text-align:left}
 .sched li{display:flex;gap:14px;padding:11px 0;border-bottom:1px dashed var(--gold);align-items:baseline}
+.schedule-note{margin:12px 0 0;text-align:left;font-size:.8rem;line-height:1.6;color:var(--ink);opacity:.8}
 .sched i{flex:0 0 24px;font-style:normal;font-family:'Playfair Display',serif;color:var(--gold)}
-.sched .t{flex:0 0 58px;font-family:'Playfair Display',serif;color:var(--red)}
+.sched li{flex-wrap:wrap}
+.sched .t{flex:0 0 auto;font-family:'Playfair Display',serif;color:var(--red)}
 .wishes{max-height:320px;overflow-y:auto;margin-top:14px;text-align:left;padding-right:4px}
 .wish{padding:10px 12px;margin-bottom:8px;border-left:3px solid var(--red);border-radius:0 12px 12px 0;background:var(--bg)}
 .wish b{font-family:'Playfair Display',serif;font-weight:500;color:var(--red)}
@@ -216,9 +218,9 @@ body{position:relative}
 .md.past{color:color-mix(in srgb,var(--ink) 48%,transparent);opacity:.78}
 .md-cross{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--red);font:300 1.75rem/1 'Be Vietnam Pro',sans-serif;opacity:.9;transform:rotate(-12deg);pointer-events:none}
 .md.today{width:calc(100% - 8px);height:calc(100% - 8px);justify-self:center;align-self:center;border:1.6px solid var(--gold);border-radius:50%;background:color-mix(in srgb,var(--gold) 13%,transparent);color:var(--red);font-weight:700;box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 12%,transparent);animation:today-pulse 2.3s ease-in-out infinite}
-.md.wedding-day{color:#fffaf0}
-.md.wedding-day svg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);animation:beat 1.6s ease-in-out infinite}
-.md.wedding-day b{position:relative;margin-top:2px;font-weight:700}
+.md.meal-day{color:#fffaf0}
+.md.meal-day svg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);animation:beat 1.6s ease-in-out infinite}
+.md.meal-day b{position:relative;margin-top:2px;font-weight:700}
 @keyframes today-pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 10%,transparent)}}
 @keyframes beat{50%{transform:scale(1.12)}}
 .wedding-status{max-width:520px;min-height:142px;margin:14px auto;padding:30px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold);border-radius:24px;background:var(--paper);box-shadow:0 8px 24px rgba(55,28,20,.09),inset 0 0 0 5px color-mix(in srgb,var(--gold) 9%,transparent);animation:wedding-status-in .55s cubic-bezier(.2,.8,.2,1) both}
@@ -227,7 +229,7 @@ body{position:relative}
 .wedding-status strong{max-width:100%;color:var(--red);font:600 clamp(1.25rem,5vw,1.8rem)/1.45 'Playfair Display',serif;letter-spacing:.025em}
 .wedding-status[data-state="ongoing"] strong{font-style:italic}
 @keyframes wedding-status-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.md.today,.md.wedding-day svg{animation:none}.wedding-status{animation:none}}
+@media(prefers-reduced-motion:reduce){.md.today,.md.meal-day svg{animation:none}.wedding-status{animation:none}}
 .calw{position:relative;display:inline-block}
 .calm{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 6px);z-index:20;min-width:250px;background:var(--paper);border:1px solid var(--gold);border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.2);text-align:left}
 .calm a{display:block;padding:11px 14px;border-bottom:1px dashed var(--gold);color:var(--ink);text-decoration:none;font-size:.9rem}
@@ -421,6 +423,7 @@ footer{padding:24px;text-align:center}
 <section id="prog" class="rv">
   <h2>Lịch trình ngày cưới</h2>
   <ul class="sched" id="sched"></ul>
+  <p class="schedule-note">Đây chỉ là thời gian ước tính. Quý khách nên đến sớm khoảng 30 phút để tránh đến trễ lịch trình trên.</p>
 </section>
 
 <section id="gameSec" class="rv">
@@ -504,8 +507,8 @@ const weddingConfig = {
   groomPhoto: "images/optimized/4P9A3613-hero.webp", bridePhoto: "",
   albumUrl: "",         // link trang album đầy đủ cho nút "Xem thêm"     // ảnh cô dâu chú rể ở đầu thiệp
   ceremonyAt: "Nhà Trai",
-  date: "2026-12-27T10:00:00+07:00",          // giờ Việt Nam, dạng "2027-03-20T11:00:00+07:00"
-  lunar: "Tức ngày 19 tháng 11 năm Bính Ngọ",           // ví dụ "Tức ngày 11 tháng 02 năm Đinh Mùi"
+  date: "2026-12-26T17:00:00+07:00",          // giờ Việt Nam, dạng "2027-03-20T11:00:00+07:00"
+  lunar: "Tức ngày 18 tháng 11 năm Bính Ngọ",           // ví dụ "Tức ngày 11 tháng 02 năm Đinh Mùi"
   venue: "Nhà Trai",           // tên nơi tổ chức tiệc
   address: "Thôn Hang Đùng, Xã Minh Hòa, Tỉnh Phú Thọ",
   mapQuery: "21.260889,105.083194",       // địa chỉ dùng để tìm trên bản đồ (trống = dùng địa chỉ ở trên)
@@ -569,7 +572,7 @@ $('ceremony').textContent='Lễ thành hôn '+c.ceremonyAt;
 /* Khách mời theo link: ?khach=Tên */
 try{const gn=(new URLSearchParams(location.search).get('khach')||'').trim().slice(0,40);
   if(gn){$('guestName').textContent=gn;$('guestLine').hidden=false;$('eGuest').textContent='Kính gửi '+gn}}catch(e){}
-/* Ngày theo múi giờ Việt Nam; lịch gạch ngày đã qua, khoanh ngày hiện tại và đánh dấu ngày cưới. */
+/* Lịch theo múi giờ Việt Nam, đánh dấu ngày bữa cơm thân mật. */
 const VIETNAM_TIME_ZONE='Asia/Ho_Chi_Minh';
 function vietnamDateParts(date){
   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:VIETNAM_TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
@@ -586,15 +589,16 @@ function monthCal(y,m,todayParts,weddingParts){
     const parts={year:y,month:m,day:k},stamp=calendarDateStamp(parts),sun=(off+k-1)%7===6;
     const classes=['md'];if(sun)classes.push('sun');
     let content='<span class="md-number">'+k+'</span>',label='Ngày '+k;
-    if(stamp<todayStamp){
+    if(stamp===weddingStamp){
+      classes.push('meal-day');label+=' · Bữa cơm thân mật';
+      content='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 L31 16 L16 31 L1 16 Z" fill="var(--red)" stroke="var(--gold)" stroke-width="1.5"/></svg><b>'+k+'</b>';
+    }else if(stamp<todayStamp){
       classes.push('past');label+=' đã qua';
       content+='<span class="md-cross" aria-hidden="true">×</span>';
     }else if(stamp===todayStamp){
       classes.push('today');label+=' hôm nay';
-    }else if(stamp===weddingStamp){
-      classes.push('wedding-day');label+=' · ngày cưới';
-      content='<svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28C5 19 1 14 1 9C1 4.5 4.5 1.5 8.5 1.5C11.5 1.5 14.5 3 16 6C17.5 3 20.5 1.5 23.5 1.5C27.5 1.5 31 4.5 31 9C31 14 27 19 16 28Z" fill="var(--red)" stroke="var(--gold)" stroke-width="1.5"/></svg><b>'+k+'</b>'
     }
+    if(stamp===todayStamp)label+=' · hôm nay';
     h+='<div class="'+classes.join(' ')+'" role="gridcell" aria-label="'+label+'"'+(stamp===todayStamp?' aria-current="date"':'')+'>'+content+'</div>';
   }
   return h+'</div>'
@@ -608,7 +612,7 @@ if(ok){
   $('dayLine').textContent='Ngày '+P.day+' tháng '+P.month+' năm '+P.year;
   $('monthLine').textContent='Tháng '+(+P.month)+' / '+P.year;
   weddingYMD={year:Number(P.year),month:Number(P.month),day:Number(P.day)};
-  const end=new Date(+d+4*3600e3),title='Đám cưới '+c.groom+' & '+c.bride,groomVenue=(c.venueLocations&&c.venueLocations.groom)||{},place=[groomVenue.venue||c.venue,groomVenue.address||c.address].filter(Boolean).join(' ').trim();
+  const end=new Date(+d+4*3600e3),title='Bữa cơm thân mật – '+c.groom+' & '+c.bride,groomVenue=(c.venueLocations&&c.venueLocations.groom)||{},place=[groomVenue.address||c.address].filter(Boolean).join(' ').trim();
   const g=x=>x.toISOString().replace(/[-:]|\.\d{3}/g,''),iso=x=>x.toISOString().replace(/\.\d{3}/,'');
   $('calGg').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+g(d)+'/'+g(end)+'&location='+encodeURIComponent(place);
   $('calOut').href='https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject='+encodeURIComponent(title)+'&startdt='+encodeURIComponent(iso(d))+'&enddt='+encodeURIComponent(iso(end))+'&location='+encodeURIComponent(place);
@@ -623,7 +627,7 @@ $('lunar').textContent=c.lunar||'Tức ngày XX tháng XX năm XXXXXXXXX';
 $('calBtn').onclick=e=>{e.stopPropagation();const m=$('calMenu');m.hidden=!m.hidden;$('calBtn').setAttribute('aria-expanded',!m.hidden)};
 document.addEventListener('click',()=>{$('calMenu').hidden=true;$('calBtn').setAttribute('aria-expanded','false')});
 
-/* Đếm ngược trước ngày cưới, trạng thái trong ngày cưới và số ngày/năm sau ngày cưới. */
+/* Đếm ngược đến bữa cơm thân mật. */
 const cdv=(a,b,e,f)=>$('cd').innerHTML=[[a,'Ngày'],[b,'Giờ'],[e,'Phút'],[f,'Giây']].map(([x,l])=>`<div><b>${x}</b><span>${l}</span></div>`).join('');
 const countdownView=$('countdownView'),weddingStatus=$('weddingStatus');
 let lastCalendarTodayKey='';
@@ -637,7 +641,7 @@ function renderWeddingStatus(state,message){
 function updateCountdownDisplay(){
   if(!ok||!weddingYMD){cdv('xx','xx','xx','xx');return}
   const now=new Date(),today=vietnamDateParts(now),todayStamp=calendarDateStamp(today),weddingStamp=calendarDateStamp(weddingYMD);
-  if(todayStamp<weddingStamp){
+  if(now<d){
     countdownView.hidden=false;weddingStatus.hidden=true;
     const calendarKey=today.year+'-'+today.month+'-'+today.day;
     if(calendarKey!==lastCalendarTodayKey){
@@ -763,10 +767,10 @@ renderVenue('groom');
 
 /* Lịch trình: hiển thị dữ liệu có sẵn trước, cập nhật từ API khi API trả lời */
 const renderSchedule=()=>{
-  const list=Array.isArray(c.schedule)?c.schedule:[];
-  $('sched').innerHTML=!list.length
-    ?'<li><span class="tbd">Lịch trình sẽ được cập nhật</span></li>'
-    :list.map((item,i)=>`<li><i>${i+1}.</i><span class="t">${esc(item[0])}</span><span>${esc(item[1])}</span></li>`).join('');
+  const meal=['26.12.2026 - 17:00','Bữa cơm thân mật gia đình 2 bên'];
+  const extra=Array.isArray(c.schedule)?c.schedule:[];
+  const list=[meal,...extra.filter(item=>Array.isArray(item)&&String(item[1]).trim().toLowerCase()!==meal[1].toLowerCase())];
+  $('sched').innerHTML=list.map((item,i)=>`<li><i>${i+1}.</i><span class="t">${esc(item[0])}</span><span>${esc(item[1])}</span></li>`).join('');
 };
 renderSchedule();
 schedulePromise.then(remoteSchedule=>{
