@@ -5,18 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thiệp mời bữa cơm thân mật – Eternal Love</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@500;700&family=Be+Vietnam+Pro:wght@300;400&family=Lora:wght@500;600&display=swap">
+<script>
+/* Nạp giao diện đã chọn trước khi vẽ trang để hạn chế nháy màu khi tải. */
+(()=>{let theme='dark';try{const saved=localStorage.getItem('eternal-love-theme');if(saved==='light'||saved==='dark')theme=saved}catch(_e){}document.documentElement.dataset.theme=theme})();
+</script>
 <style>
-:root{--bg:#f1e4cc;--paper:#f7eddb;--red:#8b1a1a;--red2:#6a1010;--gold:#a9822b;--ink:#4a2a22;
- box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0d0d;--paper:#3a1414;--red:#e07b6e;--red2:#f0a79c;--gold:#d4a94c;--ink:#f1e0c6}}
-:root[data-theme="dark"]{--bg:#2a0d0d;--paper:#3a1414;--red:#e07b6e;--red2:#f0a79c;--gold:#d4a94c;--ink:#f1e0c6}
+:root{
+ color-scheme:dark;
+ --bg:#2a0d0d;--paper:#3a1414;--red:#e07b6e;--red2:#f0a79c;--gold:#d4a94c;--ink:#f1e0c6;
+ --pattern-dot:rgba(241,224,198,.075);
+ --game-back-a:#8b1a1a;--game-back-b:#6a1010;
+ --petal-a:#ee8b83;--petal-b:#c94d4b;--petal-c:#8b1a1a;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#2a0d0d;--paper:#3a1414;--red:#e07b6e;--red2:#f0a79c;--gold:#d4a94c;--ink:#f1e0c6;
+ --pattern-dot:rgba(241,224,198,.075);
+ --game-back-a:#8b1a1a;--game-back-b:#6a1010;
+ --petal-a:#ee8b83;--petal-b:#c94d4b;--petal-c:#8b1a1a
+}
+:root[data-theme="light"]{
+ color-scheme:light;
+ --bg:#f5f3ee;--paper:#fffefa;--red:#986b5a;--red2:#765044;--gold:#b6a078;--ink:#514a43;
+ --pattern-dot:rgba(104,88,70,.075);
+ --game-back-a:#eee7dc;--game-back-b:#e2d7c7;
+ --petal-a:#e8c2ad;--petal-b:#d9a28e;--petal-c:#bd8175
+}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-weight:300;line-height:1.7;
- background-image:radial-gradient(rgba(139,26,26,.07) 1px,transparent 1px);background-size:14px 14px}
-section{max-width:640px;margin:0 auto;padding:42px 22px;text-align:center}
-.card{max-width:680px;margin:24px auto;padding:10px;background:var(--paper);border:2px solid var(--red);box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--gold)}
-.card>div{border:1px solid var(--gold);padding:8px 0}
+ background-image:radial-gradient(var(--pattern-dot) 1px,transparent 1px);background-size:14px 14px}
+section{max-width:640px;margin:0 auto;padding:42px 22px;text-align:center;scroll-margin-top:18px}
+.card{max-width:680px;margin:24px auto;padding:10px;background:var(--paper);border:2px solid var(--red);border-radius:18px;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--gold)}
+.card>div{border:1px solid var(--gold);border-radius:10px;padding:8px 0}
 h1,h2,h3{font-family:'Playfair Display',serif;color:var(--red);margin:0;font-weight:700}
 h2{font-size:1.4rem;margin-bottom:12px;letter-spacing:.06em;text-transform:uppercase}
 h3{font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
@@ -30,9 +52,9 @@ p{margin:.35em 0}
 .sub{font-size:.85rem;opacity:.8}
 .cal{font-size:.68rem;margin:2px 0 0}
 .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-.box{flex:1 1 240px;padding:16px 12px;border:1px solid var(--gold);background:var(--bg)}
+.box{flex:1 1 240px;padding:16px 12px;border:1px solid var(--gold);border-radius:14px;background:var(--bg);box-shadow:0 4px 14px rgba(74,42,34,.05)}
 .photos{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;align-items:flex-start}
-.frame{padding:8px;background:#fffaf0;border:1px solid var(--gold);box-shadow:0 4px 12px rgba(74,42,34,.25);transform:rotate(-1.5deg);transition:transform .3s,box-shadow .3s}
+.frame{padding:8px;background:#fffaf0;border:1px solid var(--gold);border-radius:10px;box-shadow:0 4px 12px rgba(74,42,34,.18);transform:rotate(-1.5deg);transition:transform .3s,box-shadow .3s}
 .frame.portrait{width:min(100%,200px);aspect-ratio:3/4}
 .frame.landscape{width:min(100%,360px);aspect-ratio:16/10}
 .frame:nth-child(2){transform:rotate(1.5deg)}
@@ -42,29 +64,77 @@ p{margin:.35em 0}
 @media(max-width:640px){.frame.landscape{width:min(100%,300px);aspect-ratio:3/2}}
 .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:1px dashed var(--gold);color:#8b6b4a;font-size:.8rem;padding:10px}
 .cd{display:flex;justify-content:center;gap:10px;margin:14px 0}
-.cd div{min-width:64px;padding:8px 4px;border:1px solid var(--gold);background:var(--bg)}
+.cd div{min-width:64px;padding:8px 4px;border:1px solid var(--gold);border-radius:12px;background:var(--bg);box-shadow:0 3px 10px rgba(74,42,34,.05)}
 .cd b{display:block;font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--red)}
 .cd span{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.btn{display:inline-block;padding:11px 24px;border:1px solid var(--red);background:transparent;color:var(--red);text-decoration:none;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;font-family:inherit;cursor:pointer}
-.btn:hover{background:var(--red);color:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border:1px solid var(--red);border-radius:999px;background:transparent;color:var(--red);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;font-family:inherit;cursor:pointer;box-shadow:0 3px 10px rgba(74,42,34,.06);transition:background .25s,color .25s,transform .2s,box-shadow .25s}
+.btn:hover{background:var(--red);color:var(--paper);transform:translateY(-2px);box-shadow:0 7px 16px rgba(74,42,34,.16)}
 .btn.fill{background:var(--red);color:var(--paper)}
 .btn.off{opacity:.45;pointer-events:none}
-.map{margin:14px auto 0;max-width:420px;border:1px solid var(--gold);background:var(--bg);padding:6px}
+.map{margin:14px auto 0;max-width:420px;border:1px solid var(--gold);border-radius:14px;overflow:hidden;background:var(--bg);padding:6px}
 .map svg{display:block;width:100%;height:auto}
 .map.live{max-width:560px}
-.map iframe{display:block;width:100%;height:300px;border:0;filter:sepia(.45) saturate(.85) contrast(.95)}
+.map iframe{display:block;width:100%;height:300px;border:0;border-radius:9px;filter:sepia(.35) saturate(.85) contrast(.95)}
+.venue-intro{max-width:460px;margin:0 auto 15px;font-size:.88rem;opacity:.82}
+.venue-switch-wrap{width:min(100%,360px);margin:0 auto 18px}
+.venue-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;border:1px solid var(--gold);border-radius:999px;background:var(--bg);box-shadow:inset 0 2px 5px rgba(0,0,0,.08);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.venue-switch-indicator{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 7px);border-radius:999px;background:var(--red);box-shadow:0 3px 10px rgba(0,0,0,.16);transform:translateX(0);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.venue-switch[data-selected="bride"] .venue-switch-indicator{transform:translateX(calc(100% + 4px))}
+.venue-switch-option{position:relative;z-index:1;min-height:42px;padding:9px 12px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 .76rem 'Be Vietnam Pro',sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:color .25s,transform .2s}
+.venue-switch-option[aria-pressed="true"]{color:var(--bg)}
+.venue-switch-option:active{transform:scale(.97)}
+.venue-switch-option:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.venue-swipe-hint{margin:7px 0 0;font-size:.66rem;letter-spacing:.04em;opacity:.58}
+.venue-events{display:grid;gap:0;max-width:590px;margin:0 auto}
+.venue-combined-card{position:relative;max-width:560px;width:100%;margin:0 auto;padding:21px 17px 18px;border:1px solid var(--gold);border-top:3px solid var(--red);border-radius:22px;background:var(--bg);box-shadow:0 9px 24px rgba(55,28,20,.08);animation:venue-card-in .38s ease both}
+@keyframes venue-card-in{from{opacity:.55;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.venue-agenda-event{padding:0}
+/* Nhấn nhẹ ngày 26/12: chỉ dùng nền champagne rất nhạt và viền trái mảnh. */
+.meal-event{margin:0 -5px;padding:10px 10px 12px;border-left:2px solid color-mix(in srgb,var(--gold) 56%,transparent);border-radius:12px;background:color-mix(in srgb,var(--gold) 4%,transparent)}
+.meal-event .venue-event-kicker{color:var(--gold)}
+.schedule-highlight{display:flex;align-items:center;gap:13px;max-width:520px;margin:12px auto 17px;padding:11px 14px;border:1px solid color-mix(in srgb,var(--gold) 52%,transparent);border-left:2px solid var(--gold);border-radius:12px;background:color-mix(in srgb,var(--gold) 5%,var(--bg));text-align:left}
+.schedule-highlight-date{flex:0 0 auto;color:var(--gold);font:600 .78rem 'Playfair Display',serif;letter-spacing:.08em}
+.schedule-highlight-copy{display:grid;gap:1px;min-width:0}
+.schedule-highlight-copy strong{color:var(--red2);font-size:.84rem;font-weight:600}
+.schedule-highlight-copy small{color:var(--ink);font-size:.7rem;opacity:.78}
+.schedule-day-caption{margin:17px 0 2px;color:var(--gold);font-size:.68rem;font-weight:600;letter-spacing:.16em}
+.schedule-single-item{border-left:2px solid var(--gold);padding-left:10px!important;background:color-mix(in srgb,var(--gold) 4%,transparent)}
+.schedule-single-item i{flex:0 0 55px;color:var(--gold);font-weight:700}.schedule-single-item .t{flex:0 0 52px;color:var(--gold)!important;font-weight:700}
+.venue-card-heading{display:flex;align-items:center;justify-content:flex-start;gap:12px;margin:0 0 12px}
+.venue-number{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-family:'Playfair Display',serif;font-size:.83rem}
+.venue-card-heading-copy{text-align:left;min-width:0}
+.venue-event-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:2px;color:var(--gold);font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.venue-event-kicker:before,.venue-event-kicker:after{content:"✦";font-size:.6rem;opacity:.8}
+.venue-event-subtitle{margin:2px 0 0;color:var(--red2);font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-style:italic;line-height:1.3}
+.venue-date-connector{display:flex;align-items:center;justify-content:center;gap:12px;margin:15px auto;padding:11px 8px;border-top:1px dashed color-mix(in srgb,var(--gold) 38%,transparent);border-bottom:1px dashed color-mix(in srgb,var(--gold) 38%,transparent);color:var(--gold);font-size:.68rem;letter-spacing:.12em}
+.venue-date-connector .connector-line{width:34px;height:1px;background:var(--gold);opacity:.65}
+.venue-date-connector .connector-arrow{font-size:1rem;line-height:1}
+.venue-details{display:grid;gap:0;text-align:left;border-top:1px solid color-mix(in srgb,var(--gold) 42%,transparent)}
+.venue-detail-row{display:grid;grid-template-columns:minmax(112px,.7fr) minmax(0,1.6fr);gap:12px;padding:9px 4px;border-bottom:1px dashed color-mix(in srgb,var(--gold) 35%,transparent);align-items:start}
+.venue-detail-label{font-size:.72rem;font-weight:600;letter-spacing:.015em;color:var(--gold);opacity:.88}
+.venue-detail-row strong{font-size:.82rem;font-weight:500;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
+.venue-detail-row.address-row strong{color:var(--red2)}
+.venue-shared-location{margin-top:19px;padding-top:15px;border-top:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.venue-shared-heading{text-align:center;margin:0 0 7px;color:var(--gold);font-size:.68rem;font-weight:600;letter-spacing:.19em}
+.venue-shared-heading span{font-size:1rem;margin-right:5px}
+.venue-shared-location .address-row{border-top:1px solid color-mix(in srgb,var(--gold) 42%,transparent)}
+.venue-combined-card .map{margin-top:14px}
+.venue-combined-card .map iframe{height:230px}
+.venue-combined-card .btns{margin-top:12px}
+@media(max-width:420px){.venue-combined-card{padding:17px 11px}.venue-card-heading{justify-content:flex-start;gap:10px}.venue-detail-row{grid-template-columns:1fr;gap:2px;padding:8px 3px}.venue-detail-row strong{font-size:.8rem}.venue-date-connector{margin:12px auto;padding:9px 3px;gap:8px}.venue-date-connector .connector-line{width:22px}}
+@media(prefers-reduced-motion:reduce){.venue-switch-indicator,.venue-switch-option{transition:none}.venue-combined-card{animation:none}}
 .sched{list-style:none;margin:14px 0 0;padding:0;text-align:left}
 .sched li{display:flex;gap:14px;padding:11px 0;border-bottom:1px dashed var(--gold);align-items:baseline}
 .sched i{flex:0 0 24px;font-style:normal;font-family:'Playfair Display',serif;color:var(--gold)}
 .sched .t{flex:0 0 58px;font-family:'Playfair Display',serif;color:var(--red)}
 .wishes{max-height:320px;overflow-y:auto;margin-top:14px;text-align:left;padding-right:4px}
-.wish{padding:10px 12px;margin-bottom:8px;border-left:3px solid var(--red);background:var(--bg)}
+.wish{padding:10px 12px;margin-bottom:8px;border-left:3px solid var(--red);border-radius:0 12px 12px 0;background:var(--bg)}
 .wish b{font-family:'Playfair Display',serif;font-weight:500;color:var(--red)}
 .wish small{opacity:.65;margin-left:8px;font-size:.7rem}
 .wish p{margin:.2em 0 0}
 .fm{max-width:420px;margin:14px auto 0;display:grid;gap:8px;text-align:left}
-.fm input,.fm textarea,.fm select{width:100%;padding:10px;border:1px solid var(--gold);background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem}
+.fm input,.fm textarea,.fm select{width:100%;padding:11px 13px;border:1px solid var(--gold);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem}
 .note{font-size:.8rem;min-height:1.2em;color:var(--red)}
 #env{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px);background:#5c0f0f radial-gradient(rgba(247,237,219,.09) 1px,transparent 1px) 0 0/14px 14px;touch-action:none;user-select:none;transition:opacity .9s,filter .9s}
 #env.done{opacity:0;filter:blur(10px);pointer-events:none}
@@ -81,7 +151,8 @@ p{margin:.35em 0}
 #env.open .sl{opacity:0}
 #env.open .ec{transform:translateY(-60%)}
 #env.done .ev{transform:scale(1.15);filter:blur(4px)}
-.eh{background:none;border:0;color:#f1e0c6;font:inherit;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;cursor:pointer;text-align:center;transition:opacity .4s}
+.eh{padding:9px 16px;border:1px solid rgba(212,176,98,.5);border-radius:999px;background:rgba(50,0,0,.16);color:#f1e0c6;font:inherit;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;cursor:pointer;text-align:center;transition:opacity .4s,transform .2s,background .2s}
+.eh:hover{transform:translateY(-2px);background:rgba(50,0,0,.28)}
 .eh i{display:block;width:12px;height:12px;margin:0 auto 10px;border-top:2px solid #d4b062;border-left:2px solid #d4b062;transform:rotate(45deg);animation:up 1.4s infinite}
 @keyframes up{50%{transform:translateY(-8px) rotate(45deg);opacity:.4}}
 #env.open .eh{opacity:0}
@@ -103,21 +174,21 @@ p{margin:.35em 0}
 .more.off{opacity:.45;pointer-events:none}
 .pn{font-size:clamp(1.1rem,5vw,1.6rem);line-height:1.25}
 body{font-variant-numeric:lining-nums}
-.big,.cd b,.sched i,.sched .t,.gift b{font-family:'Lora','Playfair Display',Georgia,serif;font-weight:600;font-variant-numeric:lining-nums}
+.big,.cd b,.sched i,.sched .t{font-family:'Lora','Playfair Display',Georgia,serif;font-weight:600;font-variant-numeric:lining-nums}
 .big{font-size:clamp(1rem,4.6vw,1.25rem);line-height:1.6}
 .cd b{font-size:1.4rem}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
 body.pre #couple .cap,body.pre #couple .single-photo{opacity:0}
-body.opened #couple .cap{animation:rise .9s .1s both}
-body.opened #couple .single-photo{animation:rise 1s .35s both}
+body.opened #couple .cap{animation:rise .45s .05s both}
+body.opened #couple .single-photo{animation:rise .45s .1s both}
 .amp{animation:glow 3s ease-in-out infinite}
 @keyframes glow{50%{text-shadow:0 0 14px var(--gold)}}
 .orn path:first-child{stroke-dasharray:130}
 .rv.in .orn path:first-child{animation:draw 1.6s ease-out backwards}
 @keyframes draw{from{stroke-dashoffset:130}}
-.rv.in .frame{animation:pop .9s backwards}
-.rv.in .frame:nth-child(2){animation-delay:.15s}
-.rv.in .frame:nth-child(3){animation-delay:.3s}
+.rv.in .frame{animation:pop .45s backwards}
+.rv.in .frame:nth-child(2){animation-delay:.08s}
+.rv.in .frame:nth-child(3){animation-delay:.16s}
 @keyframes pop{from{opacity:0;transform:translateY(34px) rotate(-8deg) scale(.92)}}
 .frame:hover{transform:rotate(0) translateY(-5px) scale(1.03);box-shadow:0 10px 22px rgba(74,42,34,.35)}
 .frame:nth-child(2):hover{transform:rotate(0) translateY(-5px) scale(1.03);box-shadow:0 10px 22px rgba(74,42,34,.35)}
@@ -126,90 +197,137 @@ body.opened #couple .single-photo{animation:rise 1s .35s both}
 @keyframes tick{0%{transform:scale(1.25);color:var(--gold)}100%{transform:none}}
 .map path[fill="var(--red)"]{transform-box:fill-box;transform-origin:50% 100%;animation:pin 2s ease-in-out infinite}
 @keyframes pin{50%{transform:translateY(-7px)}}
-.btn{transition:background .3s,color .3s,transform .2s}
-.btn:active{transform:scale(.96)}
+.btn:active{transform:translateY(0) scale(.97);box-shadow:0 2px 6px rgba(74,42,34,.12)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .wish{animation:wsl .5s backwards}
 @keyframes wsl{from{opacity:0;transform:translateX(-14px)}}
-#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
-#petals i{position:absolute;top:-24px;width:var(--s);height:calc(var(--s)*1.4);background:radial-gradient(circle at 30% 30%,#e8564f,#8b1a1a);border-radius:70% 0 70% 0;opacity:.55;animation:fall var(--d) linear var(--w) infinite}
-@keyframes fall{to{transform:translate(var(--x),110vh) rotate(540deg)}}
+body{position:relative}
+#petals{position:absolute;top:0;left:0;width:100%;height:var(--petal-page-height,100%);overflow:hidden;pointer-events:none;z-index:18}
+#petals i{position:absolute;top:0;left:var(--start-x);width:var(--s);height:calc(var(--s)*1.42);border-radius:82% 12% 76% 12%;opacity:var(--o,.38);background:linear-gradient(145deg,var(--petal-a) 0%,var(--petal-b) 48%,var(--petal-c) 100%);box-shadow:inset 1px 1px 2px rgba(255,225,210,.35),0 2px 5px rgba(80,0,0,.12);transform-origin:50% 50%;will-change:transform;animation:petal-page-fall var(--duration) linear var(--delay) infinite}
+#petals i:after{content:"";position:absolute;left:48%;top:12%;width:1px;height:76%;background:rgba(255,220,200,.28);transform:rotate(8deg);border-radius:2px}
+@keyframes petal-page-fall{0%{transform:translate3d(0,-75px,0) rotate(0deg)}25%{transform:translate3d(var(--x1),var(--d25),0) rotate(145deg)}50%{transform:translate3d(var(--x2),var(--d50),0) rotate(300deg)}75%{transform:translate3d(var(--x3),var(--d75),0) rotate(455deg)}100%{transform:translate3d(var(--x4),var(--d100),0) rotate(620deg)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}body.pre #couple .cap,body.pre #couple .duo>div{opacity:1}#petals{display:none}}
-.qrs{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.qrc{flex:1 1 240px;max-width:290px;padding:14px;border:1px solid var(--gold);background:var(--bg)}
-.qimg{aspect-ratio:1;margin:10px auto;max-width:220px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--gold);background:#fffaf0;color:#8b6b4a;font-size:.8rem;padding:8px;text-align:center}
-.qimg img{width:100%;height:100%;object-fit:contain}
 .gstat{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:.9rem}
 .gboard{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:12px auto}
 .gc{aspect-ratio:3/4;perspective:600px;border:0;background:none;padding:0;cursor:pointer}
 .gc .in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
 .gc.on .in,.gc.ok .in{transform:rotateY(180deg)}
-.gc .bk,.gc .fr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;border:1px solid var(--gold)}
-.gc .bk{background:repeating-linear-gradient(45deg,#8b1a1a 0 6px,#6a1010 6px 12px);color:var(--gold);font-size:1.3rem}
+.gc .bk,.gc .fr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;border:1px solid var(--gold);border-radius:9px}
+.gc .bk{background:repeating-linear-gradient(45deg,var(--game-back-a) 0 6px,var(--game-back-b) 6px 12px);color:var(--gold);font-size:1.3rem}
 .gc .bk:after{content:"♥"}
 .gc .fr{background:#fffaf0;transform:rotateY(180deg);font-size:1.9rem}
 .gc.ok .fr{box-shadow:inset 0 0 0 3px var(--gold)}
 .eg{margin-top:4px;font:italic .95rem 'Cormorant Garamond',serif;color:#8b1a1a}
 .guest{margin:0 0 8px;font:italic 1.15rem 'Cormorant Garamond',serif;color:var(--gold)}
 .guest b{font:700 1.3rem 'Playfair Display',serif;font-style:normal;color:var(--red)}
-.mcal{max-width:330px;margin:14px auto 4px;padding:12px;border:1px solid var(--gold);background:var(--bg)}
+.mcal{max-width:330px;margin:14px auto 4px;padding:12px;border:1px solid var(--gold);border-radius:14px;background:var(--bg)}
 .mcal:empty{display:none}
 .mg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
 .wd{padding:4px 0;font-size:.7rem;letter-spacing:.08em;color:var(--gold)}
 .wd.sun,.md.sun{color:var(--red)}
 .md{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:500 .95rem 'Lora',Georgia,serif;font-variant-numeric:lining-nums}
-.md.on{color:#fffaf0}
-.md.on svg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);animation:beat 1.6s ease-in-out infinite}
-.md.on b{position:relative;margin-top:2px;font-weight:700}
+.md.sun{color:var(--red)}
+.md.past{color:color-mix(in srgb,var(--ink) 48%,transparent);opacity:.78}
+.md-cross{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--red);font:300 1.75rem/1 'Be Vietnam Pro',sans-serif;opacity:.9;transform:rotate(-12deg);pointer-events:none}
+.md.meal-day:not(.past):not(.today):not(.wedding-day){border:1px solid color-mix(in srgb,var(--gold) 62%,transparent);border-radius:50%;background:color-mix(in srgb,var(--gold) 7%,transparent);color:var(--red2);font-weight:700}
+.md.today{width:calc(100% - 8px);height:calc(100% - 8px);justify-self:center;align-self:center;border:1.6px solid var(--gold);border-radius:50%;background:color-mix(in srgb,var(--gold) 13%,transparent);color:var(--red);font-weight:700;box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 12%,transparent);animation:today-pulse 2.3s ease-in-out infinite}
+.md.wedding-day{color:#fffaf0}
+.md.wedding-day svg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);animation:beat 1.6s ease-in-out infinite}
+.md.wedding-day b{position:relative;margin-top:2px;font-weight:700}
+@keyframes today-pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 10%,transparent)}}
 @keyframes beat{50%{transform:scale(1.12)}}
+.wedding-status{max-width:520px;min-height:142px;margin:14px auto;padding:30px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold);border-radius:24px;background:var(--paper);box-shadow:0 8px 24px rgba(55,28,20,.09),inset 0 0 0 5px color-mix(in srgb,var(--gold) 9%,transparent);animation:wedding-status-in .55s cubic-bezier(.2,.8,.2,1) both}
+.wedding-status[hidden]{display:none}
+.wedding-status .status-ornament{color:var(--gold);font-size:1rem;letter-spacing:.5em}
+.wedding-status strong{max-width:100%;color:var(--red);font:600 clamp(1.25rem,5vw,1.8rem)/1.45 'Playfair Display',serif;letter-spacing:.025em}
+.wedding-status[data-state="ongoing"] strong{font-style:italic}
+@keyframes wedding-status-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.md.today,.md.wedding-day svg{animation:none}.wedding-status{animation:none}}
 .calw{position:relative;display:inline-block}
-.calm{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 6px);z-index:20;min-width:250px;background:var(--paper);border:1px solid var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.35);text-align:left}
+.calm{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 6px);z-index:20;min-width:250px;background:var(--paper);border:1px solid var(--gold);border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.2);text-align:left}
 .calm a{display:block;padding:11px 14px;border-bottom:1px dashed var(--gold);color:var(--ink);text-decoration:none;font-size:.9rem}
 .calm a:last-child{border:0}.calm a:hover{background:var(--bg);color:var(--red)}
-#qnav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:2px solid var(--red);box-shadow:0 -6px 18px rgba(0,0,0,.3)}
+/* Menu nhanh dạng nút nổi; bảng lựa chọn bật ra từ chính nút ba gạch */
+#qnav{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60}
 #qnav[hidden]{display:none}
-#qnav button{flex:0 0 auto;padding:7px 12px;border:1px solid var(--gold);background:none;color:var(--ink);font:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap}
-#qnav button.play{border-color:var(--red);background:var(--red);color:#fffaf0}
-body.hasnav{padding-bottom:64px}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
+.quick-menu-panel{position:absolute;right:0;bottom:calc(100% + 13px);width:min(292px,calc(100vw - 32px));max-height:min(68vh,440px);overflow-y:auto;padding:9px;background:var(--paper);border:1px solid var(--gold);border-radius:13px;box-shadow:0 14px 38px rgba(0,0,0,.34),inset 0 0 0 1px rgba(169,130,43,.12);transform:translateY(14px) scale(.94);transform-origin:bottom right;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+.quick-nav.is-open .quick-menu-panel{transform:translateY(0) scale(1);opacity:1;visibility:visible;pointer-events:auto}
+.quick-menu-panel .menu-item{display:flex;width:100%;align-items:center;gap:11px;padding:9px 10px;border:1px solid transparent;border-bottom:1px dashed rgba(169,130,43,.55);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:.88rem;text-align:left;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.quick-menu-panel .menu-item:last-child{border-bottom:0}
+.quick-menu-panel .menu-item:hover,.quick-menu-panel .menu-item:focus-visible{background:var(--bg);border-color:var(--gold);outline:none;transform:translateX(-2px)}
+.menu-symbol{display:inline-flex;flex:0 0 32px;width:32px;height:32px;align-items:center;justify-content:center;border:1px solid var(--gold);border-radius:50%;color:var(--red);font-family:Georgia,serif;font-size:1.05rem;line-height:1}
+.quick-menu-panel .menu-item.theme-item{border-bottom:1px dashed rgba(169,130,43,.55)}
+.menu-theme-copy{display:flex;min-width:0;flex-direction:column;gap:1px;line-height:1.35}
+.menu-theme-current{font-size:.86rem}
+.menu-theme-hint{font-size:.65rem;opacity:.68}
+.quick-menu-panel .menu-item.auto{margin-top:4px;padding-top:11px;border-top:1px solid var(--gold);border-bottom:0}
+.quick-menu-panel .menu-item.auto .menu-symbol{border-color:var(--red);background:var(--red);color:var(--paper)}
+.menu-toggle{display:flex;width:62px;height:62px;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;border:1px solid var(--gold);border-radius:50%;background:var(--red);color:var(--paper);box-shadow:0 7px 21px rgba(0,0,0,.3);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.menu-toggle:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,.36)}
+.menu-toggle:active{transform:scale(.95)}
+.menu-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.menu-toggle .menu-line{display:block;width:28px;height:3px;border-radius:3px;background:currentColor;transition:transform .24s ease,opacity .18s ease}
+.quick-nav.is-open .menu-toggle .menu-line:first-child{transform:translateY(9px) rotate(45deg)}
+.quick-nav.is-open .menu-toggle .menu-line:nth-child(2){transform:scaleX(.15);opacity:0}
+.quick-nav.is-open .menu-toggle .menu-line:last-child{transform:translateY(-9px) rotate(-45deg)}
+
+/* Music player: đĩa than nổi ở góc trái, menu mở lên từ nút */
+#musicDock{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:61}
+#musicDock[hidden]{display:none}
+.music-panel{position:absolute;left:0;bottom:calc(100% + 13px);width:min(340px,calc(100vw - 32px));max-height:min(74vh,540px);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding:15px;background:var(--paper);border:1px solid var(--gold);border-radius:20px;box-shadow:0 16px 42px rgba(0,0,0,.32),inset 0 0 0 1px rgba(169,130,43,.1);transform:translateY(14px) scale(.95);transform-origin:bottom left;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+#musicDock.is-open .music-panel{transform:translateY(0) scale(1);opacity:1;visibility:visible;pointer-events:auto}
+.music-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 11px;border-bottom:1px solid rgba(169,130,43,.45)}
+.music-kicker{display:block;color:var(--gold);font:600 .68rem 'Lora',Georgia,serif;letter-spacing:.2em;text-transform:uppercase}
+.music-title{display:block;margin-top:1px;color:var(--red);font:600 1.15rem 'Playfair Display',serif}
+.music-close{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--gold);border-radius:50%;background:transparent;color:var(--red);font:1.15rem Georgia,serif;cursor:pointer;transition:transform .2s,background .2s}
+.music-close:hover{transform:rotate(90deg);background:var(--bg)}
+.music-now{display:flex;align-items:center;gap:11px;margin:12px 0;padding:10px 11px;border:1px solid rgba(169,130,43,.45);border-radius:13px;background:var(--bg)}
+.music-mini-vinyl{width:38px;height:38px;flex:0 0 38px;border:1px solid rgba(169,130,43,.7);border-radius:50%;background:repeating-radial-gradient(circle at center,#3a2420 0 2px,#52352d 3px 4px,#30201d 5px 6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.music-mini-label{width:10px;height:10px;margin:13px auto;border:2px solid #d4a94c;border-radius:50%;background:#a33b35}
+.music-now-copy{min-width:0;flex:1}
+.music-now-label{display:block;color:var(--gold);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+#musicNow{display:block;overflow:hidden;color:var(--ink);font:600 .92rem 'Lora',Georgia,serif;text-overflow:ellipsis;white-space:nowrap}
+#musicStatus{display:block;margin-top:1px;color:var(--ink);font-size:.68rem;opacity:.7}
+.music-play{flex:0 0 auto;padding:8px 12px;border:1px solid var(--red);border-radius:999px;background:var(--red);color:var(--paper);font:500 .72rem 'Be Vietnam Pro',sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.music-play:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(74,42,34,.18)}
+.music-section-label{margin:4px 0 7px;color:var(--gold);font:600 .67rem 'Lora',Georgia,serif;letter-spacing:.16em;text-transform:uppercase}
+.music-track-list{max-height:168px;overflow:auto;overscroll-behavior:contain;padding:1px 3px 3px 0}
+.music-track{display:flex;width:100%;align-items:center;gap:10px;padding:9px 10px;border:1px solid transparent;border-bottom:1px dashed rgba(169,130,43,.35);border-radius:10px;background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.music-track:hover,.music-track:focus-visible{border-color:rgba(169,130,43,.55);background:rgba(169,130,43,.08);outline:none;transform:translateX(2px)}
+.music-track.is-current{border-color:var(--gold);background:rgba(169,130,43,.12)}
+.music-track-number{display:flex;width:29px;height:29px;flex:0 0 29px;align-items:center;justify-content:center;border:1px solid var(--gold);border-radius:50%;color:var(--red);font:600 .7rem 'Lora',Georgia,serif}
+.music-track-name{display:block;min-width:0;overflow-wrap:anywhere;font-size:.78rem;line-height:1.5;white-space:normal}
+.music-empty{margin:8px 3px 12px;padding:13px;border:1px dashed var(--gold);border-radius:12px;color:var(--ink);font-size:.78rem;line-height:1.55;opacity:.8}
+.music-controls{display:grid;gap:5px;margin-top:11px;padding-top:10px;border-top:1px solid rgba(169,130,43,.45)}
+.music-switch{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.music-switch-copy{display:flex;min-width:0;flex-direction:column;gap:1px}
+.music-switch-title{font-size:.81rem;font-weight:400}
+.music-switch-hint{font-size:.64rem;opacity:.65}
+.music-switch-ui{position:relative;width:38px;height:22px;flex:0 0 38px;border:1px solid rgba(169,130,43,.7);border-radius:999px;background:rgba(139,26,26,.12);transition:background .2s,border-color .2s}
+.music-switch-ui:after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .2s,background .2s}
+.music-switch[aria-checked="true"] .music-switch-ui{border-color:var(--red);background:var(--red)}
+.music-switch[aria-checked="true"] .music-switch-ui:after{transform:translateX(16px);background:var(--paper)}
+.music-switch:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+.music-footnote{margin:8px 0 0;color:var(--ink);font-size:.65rem;line-height:1.5;opacity:.65}
+.music-disc-button{display:flex;width:62px;height:62px;align-items:center;justify-content:center;padding:0;border:1px solid var(--gold);border-radius:50%;background:var(--red);box-shadow:0 7px 21px rgba(0,0,0,.3);cursor:pointer;transition:transform .22s,box-shadow .22s,filter .22s}
+.music-disc-button:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 25px rgba(0,0,0,.36);filter:brightness(1.06)}
+.music-disc-button:active{transform:scale(.95)}
+.music-disc-button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.vinyl-record{position:relative;display:block;width:43px;height:43px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:repeating-radial-gradient(circle at center,#271c1a 0 2px,#49302b 3px 4px,#251a18 5px 6px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),0 2px 4px rgba(0,0,0,.25)}
+.vinyl-record:before{content:"";position:absolute;inset:14px;border:1px solid #e4bd67;border-radius:50%;background:radial-gradient(circle,#d5a34d 0 2px,#a33b35 3px 8px,#7e2424 9px)}
+.vinyl-record:after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#f8e6bd;transform:translate(-50%,-50%)}
+#musicDock.is-playing .vinyl-record{animation:vinyl-spin 3.4s linear infinite}
+@keyframes vinyl-spin{to{transform:rotate(360deg)}}
+@media(max-width:420px){.music-panel{width:min(320px,calc(100vw - 30px));padding:13px}.music-track-list{max-height:145px}#musicDock{left:max(12px,env(safe-area-inset-left,0px))}#qnav{right:max(12px,env(safe-area-inset-right,0px))}}
+
+body.hasnav{padding-bottom:92px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s}
 .rv.in{opacity:1;transform:none}
 [hidden]{display:none!important}
-
-/* Lịch trình 2 ngày: nhấn nhẹ ngày 26, giữ nguyên tinh thần thiệp gốc */
-.event-list{max-width:560px;margin:0 auto;text-align:left}
-.event-card{padding:15px 16px;margin:0;border:1px solid rgba(169,130,43,.65);background:var(--paper);position:relative}
-.event-card + .event-bridge{margin:0}
-.event-card--day26{border-left:3px solid var(--gold);background:linear-gradient(100deg,rgba(169,130,43,.085),transparent 72%),var(--paper)}
-.event-card__top{display:flex;align-items:flex-start;gap:12px}
-.event-card__date{flex:0 0 auto;padding:5px 8px;border:1px solid rgba(169,130,43,.7);color:var(--gold);font:600 .72rem 'Lora',Georgia,serif;letter-spacing:.06em;background:rgba(169,130,43,.06)}
-.event-card h3{margin:0 0 2px;font-size:.9rem;letter-spacing:.12em}
-.event-card .event-subtitle{margin:0;color:var(--gold);font:italic 1rem 'Cormorant Garamond',serif}
-.event-fields{display:grid;gap:0;margin-top:10px;border-top:1px solid rgba(169,130,43,.42)}
-.event-field{display:grid;grid-template-columns:minmax(112px,34%) 1fr;gap:10px;padding:8px 2px;border-bottom:1px dashed rgba(169,130,43,.35);align-items:baseline;font-size:.84rem}
-.event-field:last-child{border-bottom:0}
-.event-label{font-weight:600;color:var(--red);letter-spacing:.025em;opacity:.95}
-.event-value{font-weight:400;color:var(--ink)}
-.event-bridge{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 6px;color:var(--gold);font:500 .68rem 'Lora',Georgia,serif;letter-spacing:.08em}
-.event-bridge:before,.event-bridge:after{content:"";height:1px;max-width:44px;flex:1;background:rgba(169,130,43,.55)}
-.event-bridge .arrow{font-size:1rem;line-height:1}
-.venue-location-heading{display:flex;align-items:center;justify-content:center;gap:9px;margin:19px 0 9px;padding:10px 0;border-top:1px solid var(--gold);border-bottom:1px solid rgba(169,130,43,.55);color:var(--gold);font-size:.72rem;font-weight:600;letter-spacing:.2em}
-.venue-location-heading span{font-size:1rem}
-.venue-address{display:grid;grid-template-columns:90px 1fr;gap:12px;text-align:left;padding:6px 2px;font-size:.86rem}
-.venue-address .event-label{font-size:.78rem}
-.program-timeline{max-width:500px;margin:12px auto 0;text-align:left}
-.program-day{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:12px 13px;border:1px solid rgba(169,130,43,.48);background:var(--paper);margin-bottom:9px;align-items:center}
-.program-day--day26{border-left:3px solid var(--gold);background:linear-gradient(100deg,rgba(169,130,43,.075),transparent 75%),var(--paper)}
-.program-date{font:600 .73rem 'Lora',Georgia,serif;color:var(--gold);letter-spacing:.04em}
-.program-event{font-size:.88rem;color:var(--ink)}
-.program-event strong{display:block;color:var(--red);font-weight:600}
-.program-event span{font-size:.76rem;opacity:.8}
-.program-extra-title{margin:18px 0 0;text-align:left;color:var(--red);font-size:.8rem;font-weight:600;letter-spacing:.06em}
-.md.invited{border:1px solid rgba(169,130,43,.85);border-radius:50%;background:rgba(169,130,43,.09);color:var(--red);font-weight:700}
-@media(max-width:420px){.event-field{grid-template-columns:100px 1fr;gap:7px;font-size:.8rem}.event-card{padding:13px 12px}.program-day{grid-template-columns:88px 1fr;gap:8px;padding:10px}}
-
 footer{padding:24px;text-align:center}
 </style>
 </head>
-<body class="invite-day26">
+<body>
 <div id="env">
   <div class="ev" id="ev">
     <div class="bk"></div>
@@ -247,7 +365,7 @@ footer{padding:24px;text-align:center}
 <section id="main" class="rv">
   <div class="cap">Trân trọng báo tin</div>
   <svg class="orn" viewBox="0 0 160 14" fill="none" stroke="currentColor"><path d="M0 7h60M100 7h60"/><path d="M80 1l6 6-6 6-6-6z" fill="currentColor"/><circle cx="66" cy="7" r="2" fill="currentColor"/><circle cx="94" cy="7" r="2" fill="currentColor"/></svg>
-  <div class="script" id="mainIntro">Lễ thành hôn của con chúng tôi</div>
+  <div class="script" id="mainIntro">Bữa cơm thân mật của hai gia đình</div>
   <h1 class="names"><span id="groom"></span><span class="amp">&amp;</span><span id="bride"></span></h1>
   <p class="cap" id="ceremony" style="margin-top:18px"></p>
   <p class="big" id="at"></p>
@@ -264,41 +382,82 @@ footer{padding:24px;text-align:center}
 </section>
 
 <section id="count" class="rv">
-  <h2>Cùng đếm ngược</h2>
-  <div class="cd" id="cd"></div>
-  <p class="big" id="monthLine"></p>
-  <div class="mcal" id="mcal"></div>
-  <div class="btns">
-    <div class="calw"><button class="btn" id="calBtn" type="button" aria-expanded="false">Thêm vào lịch</button>
-      <div class="calm" id="calMenu" hidden><a id="calIcs" href="lich-cuoi.ics">Lịch iPhone / Android / Samsung</a><a id="calOut" href="#" target="_blank" rel="noopener">Outlook</a><a id="calGg" href="#" target="_blank" rel="noopener">Google Calendar</a></div></div>
+  <div id="countdownView">
+    <h2>Cùng đếm ngược</h2>
+    <div class="cd" id="cd"></div>
+    <p class="big" id="monthLine"></p>
+    <div class="mcal" id="mcal"></div>
+    <div class="btns">
+      <div class="calw"><button class="btn" id="calBtn" type="button" aria-expanded="false">Thêm vào lịch</button>
+        <div class="calm" id="calMenu" hidden><a id="calIcs" href="lich-cuoi.ics">Lịch iPhone / Android / Samsung</a><a id="calOut" href="#" target="_blank" rel="noopener">Outlook</a><a id="calGg" href="#" target="_blank" rel="noopener">Google Calendar</a></div></div>
+    </div>
   </div>
+  <div class="wedding-status" id="weddingStatus" hidden aria-live="polite"></div>
 </section>
 
 <section id="venue" class="rv">
-  <h2 id="venueHeading">Địa điểm và lịch trình</h2>
-  <div class="event-list" id="venueEvents" aria-live="polite"></div>
-  <div class="venue-location-heading"><span>⌖</span> ĐỊA ĐIỂM TỔ CHỨC</div>
-  <p class="venue-address" id="vAddr"></p>
-  <div class="map">
-    <svg viewBox="0 0 400 170" fill="none" stroke="currentColor" style="color:var(--gold)"><rect width="400" height="170" fill="var(--paper)" stroke="none"/><path d="M0 120C80 90 140 140 220 100S340 60 400 80M60 0v170M170 0l50 170M300 0l-40 170M0 40h400" stroke-width="1.5" opacity=".6"/><path d="M200 112c-14-22-26-34-26-48a26 26 0 0152 0c0 14-12 26-26 48z" fill="var(--red)" stroke="var(--gold)" stroke-width="2"/><circle cx="200" cy="64" r="9" fill="var(--paper)" stroke="none"/></svg>
+  <h2>Địa điểm tổ chức</h2>
+  <p class="venue-intro" id="venueIntro">Chọn Nhà trai hoặc Nhà gái để xem địa chỉ và bản đồ bữa cơm thân mật.</p>
+  <div class="venue-switch-wrap">
+    <div class="venue-switch" id="venueSwitch" role="group" aria-label="Chọn địa điểm Nhà trai hoặc Nhà gái">
+      <span class="venue-switch-indicator" id="venueSwitchIndicator" aria-hidden="true"></span>
+      <button class="venue-switch-option is-active" type="button" data-venue="groom" aria-pressed="true">Nhà trai</button>
+      <button class="venue-switch-option" type="button" data-venue="bride" aria-pressed="false">Nhà gái</button>
+    </div>
+    <p class="venue-swipe-hint">Vuốt sang trái hoặc phải để chuyển địa điểm</p>
   </div>
-  <div class="btns"><a class="btn fill" id="dirBtn" href="#" target="_blank" rel="noopener">Chỉ đường trên Google Maps</a></div>
+  <div class="venue-events" id="venueEvents" aria-live="polite" aria-atomic="true">
+    <article class="venue-event-card venue-combined-card" id="venueCombinedCard">
+      <section class="venue-agenda-event meal-event" aria-labelledby="mealEvent">
+        <div class="venue-card-heading">
+          <div class="venue-card-heading-copy">
+            <span class="venue-event-kicker" id="mealEvent">BỮA CƠM THÂN MẬT</span>
+            <p class="venue-event-subtitle" id="mealSubtitle">Chung vui mừng lễ cưới</p>
+          </div>
+        </div>
+        <div class="venue-details">
+          <div class="venue-detail-row"><span class="venue-detail-label">Thời gian</span><strong id="mealTime">Vào lúc 17 giờ 00 phút</strong></div>
+          <div class="venue-detail-row"><span class="venue-detail-label">Ngày dương lịch</span><strong id="mealDate">Thứ Bảy | ngày 26 tháng 12 năm 2026</strong></div>
+          <div class="venue-detail-row"><span class="venue-detail-label">Ngày âm lịch</span><strong id="mealLunar">Tức ngày 18 tháng 11 năm Bính Ngọ</strong></div>
+        </div>
+      </section>
+
+      <div class="venue-date-connector" id="venueDateConnector" hidden aria-label="Hai buổi diễn ra liên tiếp trong hai ngày">
+        <span>26.12.2026</span><span class="connector-line"></span><span class="connector-arrow" aria-hidden="true">→</span><span class="connector-line"></span><span>27.12.2026</span>
+      </div>
+
+      <section class="venue-agenda-event main-event" id="mainVenueEvent" hidden aria-labelledby="vEvent">
+        <div class="venue-card-heading">
+          <div class="venue-card-heading-copy">
+            <span class="venue-event-kicker" id="vEvent">TIỆC CƯỚI</span>
+            <p class="venue-event-subtitle" id="vSubtitle">Ngày vui trọng đại</p>
+          </div>
+        </div>
+        <div class="venue-details">
+          <div class="venue-detail-row"><span class="venue-detail-label">Thời gian</span><strong id="vTime">Vào lúc 10 giờ 00 phút</strong></div>
+          <div class="venue-detail-row"><span class="venue-detail-label">Ngày dương lịch</span><strong id="vDate">Chủ nhật | ngày 27 tháng 12 năm 2026</strong></div>
+          <div class="venue-detail-row"><span class="venue-detail-label">Ngày âm lịch</span><strong id="vLunar">Tức ngày 19 tháng 11 năm Bính Ngọ</strong></div>
+        </div>
+      </section>
+
+      <div class="venue-shared-location">
+        <div class="venue-shared-heading"><span aria-hidden="true">⌖</span> ĐỊA ĐIỂM TỔ CHỨC</div>
+        <div class="venue-detail-row address-row"><span class="venue-detail-label">Địa chỉ</span><strong id="venueAddress">Thôn Hang Đùng, Xã Minh Hòa, Tỉnh Phú Thọ</strong></div>
+        <div class="map" id="venueMap"></div>
+        <div class="btns"><a class="btn fill" id="dirBtn" href="#" target="_blank" rel="noopener">Chỉ đường trên Google Maps</a></div>
+      </div>
+    </article>
+  </div>
 </section>
 
 <section id="prog" class="rv">
-  <h2 id="programTitle">Lịch trình</h2>
-  <div class="program-timeline" id="programTimeline"></div>
-  <div id="extraSchedule" hidden>
-    <p class="program-extra-title">Lịch trình chi tiết</p>
-    <ul class="sched" id="sched"></ul>
+  <h2 id="scheduleHeading">Lịch trình bữa cơm thân mật</h2>
+  <div class="schedule-highlight" id="mealScheduleHighlight" hidden>
+    <span class="schedule-highlight-date">26.12</span>
+    <span class="schedule-highlight-copy"><strong>Bữa cơm thân mật</strong><small>17:00 · Thứ Bảy, ngày 26/12/2026</small></span>
   </div>
-</section>
-
-
-<section id="giftSec" class="rv">
-  <h2>Mừng cưới</h2>
-  <p>Nếu chưa thể đến dự, bạn có thể gửi lời chúc mừng đến cô dâu chú rể bằng cách quét mã QR bên dưới.</p>
-  <div class="qrs" id="qrs"></div>
+  <p class="schedule-day-caption" id="scheduleDayCaption" hidden>LỊCH TRÌNH NGÀY 27/12/2026</p>
+  <ul class="sched" id="sched"></ul>
 </section>
 
 <section id="gameSec" class="rv">
@@ -316,91 +475,191 @@ footer{padding:24px;text-align:center}
 </section>
 
 </div></div>
-<nav id="qnav" hidden aria-label="Menu nhanh">
-  <button id="qplay" class="play" type="button">▶ Tự cuộn</button>
-  <button type="button" data-t="couple">Cô dâu chú rể</button><button type="button" data-t="info">Hai họ</button><button type="button" data-t="main">Lễ thành hôn</button><button type="button" data-t="album">Ảnh</button><button type="button" data-t="count">Lịch</button><button type="button" data-t="venue">Địa điểm</button><button type="button" data-t="prog">Lịch trình</button><button type="button" data-t="giftSec">Mừng cưới</button><button type="button" data-t="gameSec">Trò chơi</button>
-  <button id="qx" type="button" aria-label="Đóng menu">✕</button>
+<nav id="qnav" class="quick-nav" hidden aria-label="Menu điều hướng">
+  <div class="quick-menu-panel" id="qpanel" aria-hidden="true" inert>
+    <button class="menu-item" type="button" data-t="venue"><span class="menu-symbol" aria-hidden="true">⌖</span><span>Địa điểm</span></button>
+    <button class="menu-item" type="button" data-t="dayLine"><span class="menu-symbol" aria-hidden="true">◇</span><span>Ngày cưới</span></button>
+    <button class="menu-item" type="button" data-t="count"><span class="menu-symbol" aria-hidden="true">◷</span><span>Lịch</span></button>
+    <button class="menu-item" type="button" data-t="prog"><span class="menu-symbol" aria-hidden="true">≋</span><span>Lịch trình</span></button>
+    <button class="menu-item" type="button" data-t="album"><span class="menu-symbol" aria-hidden="true">▧</span><span>Ảnh</span></button>
+    <button class="menu-item" type="button" data-t="main"><span class="menu-symbol" aria-hidden="true">✧</span><span id="mainNavLabel">Bữa cơm thân mật</span></button>
+    <button class="menu-item" type="button" data-t="info"><span class="menu-symbol" aria-hidden="true">❖</span><span>Hai họ</span></button>
+    <button class="menu-item" type="button" data-t="couple"><span class="menu-symbol" aria-hidden="true">◇</span><span>Cô dâu chú rể</span></button>
+    <button class="menu-item" type="button" data-t="gameSec"><span class="menu-symbol" aria-hidden="true">♧</span><span>Trò chơi</span></button>
+    <button id="qTheme" class="menu-item theme-item" type="button" aria-pressed="true" aria-label="Đang dùng giao diện Ban đêm. Chạm để chuyển sang Ban ngày">
+      <span class="menu-symbol" id="themeSymbol" aria-hidden="true">☾</span>
+      <span class="menu-theme-copy"><span class="menu-theme-current" id="themeLabel">Giao diện · Ban đêm</span><small class="menu-theme-hint" id="themeHint">Chạm để chuyển sang Ban ngày</small></span>
+    </button>
+    <button id="qplay" class="menu-item auto" type="button"><span class="menu-symbol" aria-hidden="true">↻</span><span>Tự động cuộn</span></button>
+  </div>
+  <button id="qToggle" class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="qpanel">
+    <span class="menu-line" aria-hidden="true"></span><span class="menu-line" aria-hidden="true"></span><span class="menu-line" aria-hidden="true"></span>
+  </button>
 </nav>
+<div id="musicDock" class="music-dock" hidden>
+  <div class="music-panel" id="musicPanel" aria-hidden="true" inert>
+    <div class="music-panel-head">
+      <div><span class="music-kicker">Giai điệu ngày vui</span><span class="music-title">Âm nhạc</span></div>
+      <button class="music-close" id="musicClose" type="button" aria-label="Đóng trình phát nhạc">×</button>
+    </div>
+    <div class="music-now">
+      <span class="music-mini-vinyl" aria-hidden="true"><span class="music-mini-label"></span></span>
+      <div class="music-now-copy"><span class="music-now-label">Đang chọn</span><strong id="musicNow">Chưa chọn bài hát</strong><span id="musicStatus" aria-live="polite">Sẵn sàng phát nhạc</span></div>
+      <button class="music-play" id="musicPlayPause" type="button" disabled>Phát</button>
+    </div>
+    <div class="music-section-label">Thứ tự nhạc</div>
+    <div class="music-track-list" id="musicTrackList" aria-label="Danh sách bài hát">
+      <p class="music-empty" id="musicEmpty">Chưa có nhạc. Hãy thêm file MP3 vào thư mục <strong>musics</strong>, sau đó chạy <strong>generate-music-manifest.py</strong>.</p>
+    </div>
+    <div class="music-controls">
+      <button class="music-switch" id="musicAutoplay" type="button" role="switch" aria-checked="true">
+        <span class="music-switch-copy"><span class="music-switch-title">Tự động phát</span><span class="music-switch-hint">Mặc định bật khi mở thiệp · phát theo số thứ tự</span></span><span class="music-switch-ui" aria-hidden="true"></span>
+      </button>
+      <button class="music-switch" id="musicShuffle" type="button" role="switch" aria-checked="false">
+        <span class="music-switch-copy"><span class="music-switch-title">Xáo trộn</span><span class="music-switch-hint">Mỗi vòng phát đủ bài, không trùng lặp</span></span><span class="music-switch-ui" aria-hidden="true"></span>
+      </button>
+      <button class="music-switch" id="musicRepeat" type="button" role="switch" aria-checked="false">
+        <span class="music-switch-copy"><span class="music-switch-title">Lặp lại</span><span class="music-switch-hint">Phát lại danh sách sau khi hết</span></span><span class="music-switch-ui" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="music-footnote">Tự động phát được bật sẵn khi mở thiệp. Chọn một bài để lặp riêng bài đó; xáo trộn không phát trùng trong cùng một vòng. Một số trình duyệt có thể chặn âm thanh tự phát, khi đó chỉ cần chạm một lần vào thiệp.</p>
+  </div>
+  <button id="musicToggle" class="music-disc-button" type="button" aria-label="Mở menu âm nhạc" aria-expanded="false" aria-controls="musicPanel">
+    <span class="vinyl-record" aria-hidden="true"></span>
+  </button>
+</div>
+<audio id="musicAudio" preload="none"></audio>
 <footer class="cap" style="font-size:.65rem;opacity:.7">Eternal Love · <span id="yr"></span></footer>
 
 <script>
 /* ===== CẤU HÌNH: chỉ cần sửa phần này. "N/A" và "xx" là chỗ chờ điền thông tin thật ===== */
 const weddingConfig = {
+  invitationMode: "day26", // full = ngày 26 + 27; day26 = chỉ bữa cơm thân mật ngày 26
   groom: "CHÍ HẢI",
   bride: "TRANG NINH",
-  groomFamily: { father: "ĐẶNG CHÍ DŨNG", mother: "NGUYỄN THỊ THẮNG", address: "Thôn Hang Đùng, Xã Minh Hòa, Tỉnh Phú Thọ", oldAddress: "Thôn Hang Đùng, Xã Ngọc Lập, Huyện Yên Lập, Tỉnh Phú Thọ" },   // father/mother: chỉ ghi tên, chữ "Ông" và "Bà" tự thêm
-  brideFamily: { father: "TRẦN NGỌC TUẤN", mother: "NGUYỄN THỊ HÀO", address: "Thôn Phúc Lộc (Thôn Hòe Thị cũ), Xã Thượng Phúc, Thành phố Hà Nội", oldAddress: "Thôn Hòe Thị, Xã Nguyễn Trãi, Huyện Thường Tín, Thành phố Hà Nội" },
-  groomPhoto: "/images/optimized/4P9A3613-hero.webp", bridePhoto: "",
+  groomFamily: { father: "ĐẶNG CHÍ DŨNG", mother: "NGUYỄN THỊ THẮNG", address: "Thôn Hang Đùng, Xã Minh Hòa, Tỉnh Phú Thọ" },   // father/mother: chỉ ghi tên, chữ "Ông" và "Bà" tự thêm
+  brideFamily: { father: "TRẦN NGỌC TUẤN", mother: "NGUYỄN THỊ HÀO", address: "Thôn Phúc Lộc (Thôn Hòe Thị cũ), Xã Thượng Phúc, Thành phố Hà Nội" },
+  groomPhoto: "images/optimized/4P9A3613-hero.webp", bridePhoto: "",
   albumUrl: "",         // link trang album đầy đủ cho nút "Xem thêm"     // ảnh cô dâu chú rể ở đầu thiệp
-  inviteMode: "day26",
-  mainIntro: "Bữa cơm thân mật chung vui mừng lễ cưới",
-  ceremonyLabel: "Bữa cơm thân mật",
-  ceremonyAt: "",
-  date: "2026-12-26T17:00:00+07:00",          // chỉ mời tham dự ngày 26/12
-  lunar: "Tức ngày 18 tháng 11 năm Bính Ngọ",
-  calendarFile: "/lich-26.ics",
-  calendarTitle: "Bữa cơm thân mật CHÍ HẢI & TRANG NINH",
-  venueHeading: "Địa điểm bữa cơm thân mật",
-  programTitle: "Lịch trình ngày 26/12/2026",
-  highlightDays: [],
-  loadApiSchedule: false,
-  events: [
-    { dateShort: "26.12.2026", title: "Bữa cơm thân mật", subtitle: "Chung vui mừng lễ cưới", time: "Vào lúc 17 giờ 00 phút", dateText: "Thứ Bảy | ngày 26 tháng 12 năm 2026", lunar: "Tức ngày 18 tháng 11 năm Bính Ngọ", highlight: true }
-  ],           // ví dụ "Tức ngày 11 tháng 02 năm Đinh Mùi"
+  ceremonyAt: "Nhà Trai",
+  date: "2026-12-26T17:00:00+07:00",          // giờ Việt Nam, dạng "2027-03-20T11:00:00+07:00"
+  lunar: "Tức ngày 18 tháng 11 năm Bính Ngọ",           // ví dụ "Tức ngày 11 tháng 02 năm Đinh Mùi"
   venue: "Nhà Trai",           // tên nơi tổ chức tiệc
   address: "Thôn Hang Đùng, Xã Minh Hòa, Tỉnh Phú Thọ",
   mapQuery: "21.260889,105.083194",       // địa chỉ dùng để tìm trên bản đồ (trống = dùng địa chỉ ở trên)
   mapEmbed: "",       // dán link "Nhúng bản đồ" của Google Maps nếu muốn ghim chính xác
   embedMap: true,     // false = dùng bản đồ minh họa thay cho Google Map
   mapUrl: "",          // link Google Maps (nếu để trống sẽ tự tạo từ tên/địa chỉ)
-  photos: ["/images/optimized/4P9A3607-thumb.webp", "/images/optimized/4P9A3702-thumb.webp", "/images/optimized/4P9A3613-thumb.webp"],          // tối đa 3 ảnh
+  venueLocations: {
+    groom: {
+      event: "Tiệc cưới", side: "Nhà trai", time: "Vào lúc 10 giờ 00 phút",
+      date: "Chủ nhật | ngày 27 tháng 12 năm 2026",
+      lunar: "Tức ngày 19 tháng 11 năm Bính Ngọ",
+      venue: "Nhà trai", address: "Thôn Hang Đùng, Xã Minh Hòa, Tỉnh Phú Thọ",
+      mapQuery: "21.260889,105.083194", mapEmbed: "", mapUrl: ""
+    },
+    bride: {
+      event: "Lễ vu quy", side: "Nhà gái", time: "Vào lúc 07 giờ 00 phút",
+      date: "Chủ nhật | ngày 27 tháng 12 năm 2026",
+      lunar: "Tức ngày 19 tháng 11 năm Bính Ngọ",
+      venue: "Nhà gái", address: "Thôn Phúc Lộc, Xã Thượng Phúc, Thành phố Hà Nội",
+      mapQuery: "20.85119785523258,105.84644359658338", mapEmbed: "", mapUrl: "https://www.google.com/maps/dir/?api=1&destination=20.85119785523258%2C105.84644359658338"
+    }
+  }, // hai địa điểm trong bộ chuyển Nhà trai / Nhà gái
+  photos: ["images/optimized/4P9A3607-thumb.webp", "images/optimized/4P9A3702-thumb.webp", "images/optimized/4P9A3613-thumb.webp"],          // tối đa 3 ảnh
   schedule: [],        // lịch trình trong ngày, ví dụ: ["14:00","Lễ gia tiên"], ["18:30","Nghi thức thành hôn"]
   autoScrollSpeed: 40,  // tốc độ tự cuộn khi mở thiệp (px mỗi giây); đặt 0 để tắt
-  petals: true,        // false = tắt cánh hoa rơi
-  qr: {                     // mã QR chuyển khoản; img là đường dẫn ảnh (đặt file ảnh cạnh index.html)
-    groom: { img: "qr-nhatrai.png", holder: "", bank: "", number: "" },   // nhà trai
-    bride: { img: "qr-nhagai.png",  holder: "", bank: "", number: "" }    // nhà gái
-  }
+  petals: true         // false = tắt cánh hoa rơi
 };
 /* ======================================================================================= */
 /* Lấy thông tin đã chỉnh trong trang quản lý (nếu có); lỗi thì dùng cấu hình ở trên */
 (async()=>{
-if(weddingConfig.loadApiSchedule!==false){try{const r=await fetch('/api/schedule',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d))weddingConfig.schedule=d}}catch(e){}}
+// Chỉ thiệp đầy đủ mới tải lịch trình ngày 27 từ dashboard/API.
+const invitationMode=weddingConfig.invitationMode==='day26'?'day26':'full';
+const schedulePromise = invitationMode==='full'
+  ? fetch('/api/schedule',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
+  : Promise.resolve(null);
 const $=id=>document.getElementById(id), c=weddingConfig, p2=n=>String(n).padStart(2,'0');
+const THEME_STORAGE_KEY='eternal-love-theme';
+function applyWeddingTheme(theme,persist=true){
+  const mode=theme==='light'?'light':'dark';
+  document.documentElement.dataset.theme=mode;
+  const isNight=mode==='dark';
+  const symbol=$('themeSymbol'),label=$('themeLabel'),hint=$('themeHint'),button=$('qTheme');
+  if(symbol)symbol.textContent=isNight?'☾':'☼';
+  if(label)label.textContent='Giao diện · '+(isNight?'Ban đêm':'Ban ngày');
+  if(hint)hint.textContent='Chạm để chuyển sang '+(isNight?'Ban ngày':'Ban đêm');
+  if(button){button.setAttribute('aria-pressed',String(isNight));button.setAttribute('aria-label','Đang dùng giao diện '+(isNight?'Ban đêm':'Ban ngày')+'. Chạm để chuyển sang '+(isNight?'Ban ngày':'Ban đêm'));}
+  if(persist){try{localStorage.setItem(THEME_STORAGE_KEY,mode)}catch(_e){}}
+}
+function toggleWeddingTheme(){applyWeddingTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')}
+applyWeddingTheme(document.documentElement.dataset.theme||'dark',false);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 $('groom').textContent=c.groom; $('bride').textContent=c.bride; $('yr').textContent=new Date().getFullYear();
 $('hGroom').textContent=c.groom; $('hBride').textContent=c.bride; $('eG').textContent=c.groom; $('eB').textContent=c.bride;
 // Ảnh chung của cả 2
 const mainPhoto = c.groomPhoto || c.bridePhoto; // Dùng 1 ảnh đẹp nhất
-$('cPhotoMain').innerHTML = mainPhoto ? `<img alt="Cô dâu & Chú rể">` : `<div class="ph">Ảnh cô dâu & chú rể</div>`;
-if(mainPhoto) $('cPhotoMain').firstChild.src = mainPhoto;
-const par=f=>'Ông '+esc(f.father)+'<br>Bà '+esc(f.mother); $('gP').innerHTML=par(c.groomFamily); $('gA').innerHTML='Địa chỉ: '+esc(c.groomFamily.address)+(c.groomFamily.oldAddress?'<br><span class="tbd">(trước đây: '+esc(c.groomFamily.oldAddress)+')</span>':'');
-$('bP').innerHTML=par(c.brideFamily); $('bA').innerHTML='Địa chỉ: '+esc(c.brideFamily.address)+(c.brideFamily.oldAddress?'<br><span class="tbd">(trước đây: '+esc(c.brideFamily.oldAddress)+')</span>':'');
-$('mainIntro').textContent=c.mainIntro||'Lễ thành hôn của con chúng tôi'; $('ceremony').textContent=c.ceremonyLabel||('Lễ thành hôn '+(c.ceremonyAt||''));
+$('cPhotoMain').innerHTML = mainPhoto ? `<img alt="Cô dâu & Chú rể">` : `<div class="ph">Ảnh cô dâu & Chú rể</div>`;
+if(mainPhoto){
+  const heroImg=$('cPhotoMain').firstChild;
+  heroImg.loading='eager';
+  heroImg.decoding='async';
+  heroImg.fetchPriority='high';
+  heroImg.src=mainPhoto;
+}
+const par=f=>'Ông '+esc(f.father)+'<br>Bà '+esc(f.mother); $('gP').innerHTML=par(c.groomFamily); $('gA').textContent=c.groomFamily.address?'Địa chỉ: '+c.groomFamily.address:'';
+$('bP').innerHTML=par(c.brideFamily); $('bA').textContent=c.brideFamily.address?'Địa chỉ: '+c.brideFamily.address:'';
+$('mainIntro').textContent=invitationMode==='day26'?'Bữa cơm thân mật của hai gia đình':'Lễ thành hôn của con chúng tôi';
+$('ceremony').textContent=invitationMode==='day26'?'BỮA CƠM THÂN MẬT':'Lễ thành hôn '+c.ceremonyAt;
 
 /* Khách mời theo link: ?khach=Tên */
 try{const gn=(new URLSearchParams(location.search).get('khach')||'').trim().slice(0,40);
   if(gn){$('guestName').textContent=gn;$('guestLine').hidden=false;$('eGuest').textContent='Kính gửi '+gn}}catch(e){}
-/* Lịch tháng, ngày cưới khoanh hình trái tim */
-function monthCal(y,m,d,highlightDays=[]){
+/* Ngày theo múi giờ Việt Nam; lịch gạch ngày đã qua, khoanh ngày hiện tại và đánh dấu ngày cưới. */
+const VIETNAM_TIME_ZONE='Asia/Ho_Chi_Minh';
+function vietnamDateParts(date){
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:VIETNAM_TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+  const values=Object.fromEntries(parts.map(part=>[part.type,part.value]));
+  return {year:Number(values.year),month:Number(values.month),day:Number(values.day)};
+}
+function calendarDateStamp(parts){return Date.UTC(parts.year,parts.month-1,parts.day)}
+function monthCal(y,m,todayParts,weddingParts){
   const off=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7,days=new Date(Date.UTC(y,m,0)).getUTCDate();
-  let h='<div class="mg">'+['T2','T3','T4','T5','T6','T7','CN'].map((x,i)=>'<div class="wd'+(i===6?' sun':'')+'">'+x+'</div>').join('');
-  for(let i=0;i<off;i++)h+='<div></div>';
-  for(let k=1;k<=days;k++){const sun=(off+k-1)%7===6;
-    h+=k===d?'<div class="md on"><svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28C5 19 1 14 1 9C1 4.5 4.5 1.5 8.5 1.5C11.5 1.5 14.5 3 16 6C17.5 3 20.5 1.5 23.5 1.5C27.5 1.5 31 4.5 31 9C31 14 27 19 16 28Z" fill="#b3262e" stroke="#d4a94c" stroke-width="1.5"/></svg><b>'+k+'</b></div>':highlightDays.includes(k)?'<div class="md invited'+(sun?' sun':'')+'">'+k+'</div>':'<div class="md'+(sun?' sun':'')+'">'+k+'</div>'}
-  return h+'</div>'}
+  const todayStamp=calendarDateStamp(todayParts),weddingStamp=calendarDateStamp(weddingParts);
+  let h='<div class="mg" role="grid" aria-label="Lịch tháng '+m+' năm '+y+'">'+['T2','T3','T4','T5','T6','T7','CN'].map((x,i)=>'<div class="wd'+(i===6?' sun':'')+'" role="columnheader">'+x+'</div>').join('');
+  for(let i=0;i<off;i++)h+='<div role="presentation"></div>';
+  for(let k=1;k<=days;k++){
+    const parts={year:y,month:m,day:k},stamp=calendarDateStamp(parts),sun=(off+k-1)%7===6;
+    const classes=['md'];if(sun)classes.push('sun');
+    let content='<span class="md-number">'+k+'</span>',label='Ngày '+k;
+    if(stamp===Date.UTC(2026,11,26)&&stamp>todayStamp&&stamp!==weddingStamp){classes.push('meal-day');label+=' · bữa cơm thân mật'}
+    if(stamp<todayStamp){
+      classes.push('past');label+=' đã qua';
+      content+='<span class="md-cross" aria-hidden="true">×</span>';
+    }else if(stamp===todayStamp){
+      classes.push('today');label+=' hôm nay';
+    }else if(stamp===weddingStamp){
+      classes.push('wedding-day');label+=' · ngày cưới';
+      content='<svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28C5 19 1 14 1 9C1 4.5 4.5 1.5 8.5 1.5C11.5 1.5 14.5 3 16 6C17.5 3 20.5 1.5 23.5 1.5C27.5 1.5 31 4.5 31 9C31 14 27 19 16 28Z" fill="var(--red)" stroke="var(--gold)" stroke-width="1.5"/></svg><b>'+k+'</b>'
+    }
+    h+='<div class="'+classes.join(' ')+'" role="gridcell" aria-label="'+label+'"'+(stamp===todayStamp?' aria-current="date"':'')+'>'+content+'</div>';
+  }
+  return h+'</div>'
+}
 /* Ngày giờ */
 const d=c.date?new Date(c.date):null, ok=d&&!isNaN(d);
+let weddingYMD=null;
 if(ok){
   const P=Object.fromEntries(new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(d).map(x=>[x.type,x.value]));
   $('at').textContent='Vào lúc '+P.hour+':'+P.minute+' - '+P.weekday;
   $('dayLine').textContent='Ngày '+P.day+' tháng '+P.month+' năm '+P.year;
   $('monthLine').textContent='Tháng '+(+P.month)+' / '+P.year;
-  const end=new Date(+d+4*3600e3),title=c.calendarTitle||('Đám cưới '+c.groom+' & '+c.bride),place=(c.venue+' '+c.address).trim();
+  weddingYMD={year:Number(P.year),month:Number(P.month),day:Number(P.day)};
+  const end=new Date(+d+4*3600e3),title=(invitationMode==='day26'?'Bữa cơm thân mật ':'Đám cưới ')+c.groom+' & '+c.bride,groomVenue=(c.venueLocations&&c.venueLocations.groom)||{},place=[groomVenue.venue||c.venue,groomVenue.address||c.address].filter(Boolean).join(' ').trim();
   const g=x=>x.toISOString().replace(/[-:]|\.\d{3}/g,''),iso=x=>x.toISOString().replace(/\.\d{3}/,'');
-  $('calIcs').href=c.calendarFile||'/lich-cuoi.ics'; $('calGg').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+g(d)+'/'+g(end)+'&location='+encodeURIComponent(place);
+  $('calGg').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+g(d)+'/'+g(end)+'&location='+encodeURIComponent(place);
   $('calOut').href='https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject='+encodeURIComponent(title)+'&startdt='+encodeURIComponent(iso(d))+'&enddt='+encodeURIComponent(iso(end))+'&location='+encodeURIComponent(place);
-  try{$('mcal').innerHTML=monthCal(+P.year,+P.month,+P.day,c.highlightDays||[])}catch(e){}
+  // Lịch được dựng trong bộ cập nhật đếm ngược để tự đổi trạng thái sau mỗi ngày.
 }else{
   $('at').textContent='Vào lúc xx:xx - thứ x';
   $('dayLine').textContent='Ngày XX tháng XX năm 20XX';
@@ -411,39 +670,188 @@ $('lunar').textContent=c.lunar||'Tức ngày XX tháng XX năm XXXXXXXXX';
 $('calBtn').onclick=e=>{e.stopPropagation();const m=$('calMenu');m.hidden=!m.hidden;$('calBtn').setAttribute('aria-expanded',!m.hidden)};
 document.addEventListener('click',()=>{$('calMenu').hidden=true;$('calBtn').setAttribute('aria-expanded','false')});
 
-/* Đếm ngược */
+/* Đếm ngược trước ngày cưới, trạng thái trong ngày cưới và số ngày/năm sau ngày cưới. */
 const cdv=(a,b,e,f)=>$('cd').innerHTML=[[a,'Ngày'],[b,'Giờ'],[e,'Phút'],[f,'Giây']].map(([x,l])=>`<div><b>${x}</b><span>${l}</span></div>`).join('');
-if(ok){const tick=()=>{let s=Math.max(0,Math.floor((d-Date.now())/1000));const v=[86400,3600,60,1].map(n=>{const x=Math.floor(s/n);s%=n;return x});cdv(...v)};tick();setInterval(tick,1000)}
-else cdv('xx','xx','xx','xx');
-
-/* Địa điểm + các mốc sự kiện */
-$('venueHeading').textContent=c.venueHeading||'Địa điểm và lịch trình';
-const eventMarkup=(ev)=>`<article class="event-card${ev.highlight?' event-card--day26':''}">
-  <div class="event-card__top"><span class="event-card__date">${esc(ev.dateShort)}</span><div><h3>${esc(ev.title)}</h3><p class="event-subtitle">${esc(ev.subtitle||'')}</p></div></div>
-  <div class="event-fields">
-    <div class="event-field"><span class="event-label">Thời gian</span><strong class="event-value">${esc(ev.time)}</strong></div>
-    <div class="event-field"><span class="event-label">Ngày dương lịch</span><strong class="event-value">${esc(ev.dateText)}</strong></div>
-    <div class="event-field"><span class="event-label">Ngày âm lịch</span><strong class="event-value">${esc(ev.lunar)}</strong></div>
-  </div>
-</article>`;
-const eventList=c.events||[];
-$('venueEvents').innerHTML=eventList.map((ev,i)=>eventMarkup(ev)+(i<eventList.length-1?`<div class="event-bridge"><span>26.12.2026</span><span class="arrow">→</span><span>27.12.2026</span></div>`:'')).join('');
-$('vAddr').innerHTML=c.address?`<span class="event-label">Địa chỉ</span><span>${esc(c.address)}</span>`:'';
-$('programTitle').textContent=c.programTitle||'Lịch trình';
-$('programTimeline').innerHTML=eventList.map(ev=>`<div class="program-day${ev.highlight?' program-day--day26':''}"><div class="program-date">${esc(ev.dateShort)}</div><div class="program-event"><strong>${esc(ev.title)}</strong><span>${esc(ev.time)} · ${esc(ev.dateText)}</span></div></div>`).join('');
-if(Array.isArray(c.schedule)&&c.schedule.length){$('extraSchedule').hidden=false;$('sched').innerHTML=c.schedule.map((s,i)=>`<li><i>${i+1}.</i><span class="t">${esc(s[0])}</span><span>${esc(s[1])}</span></li>`).join('')}else{$('extraSchedule').hidden=true}
-const dest=(c.mapQuery||c.address||c.venue||'').trim();
-if(c.embedMap!==false&&(c.mapEmbed||dest)){
-  const f=document.createElement('iframe');
-  f.title='Bản đồ địa điểm tổ chức'; f.loading='lazy'; f.referrerPolicy='no-referrer-when-downgrade'; f.allowFullscreen=true;
-  f.src=c.mapEmbed||('https://www.google.com/maps?q='+encodeURIComponent(dest)+'&hl=vi&z=15&output=embed');
-  const m=document.querySelector('.map'); m.innerHTML=''; m.classList.add('live'); m.appendChild(f);
+const countdownView=$('countdownView'),weddingStatus=$('weddingStatus');
+let lastCalendarTodayKey='';
+function renderWeddingStatus(state,message){
+  const current=weddingStatus.querySelector('strong');
+  if(weddingStatus.dataset.state===state&&current&&current.textContent===message)return;
+  weddingStatus.dataset.state=state;
+  weddingStatus.innerHTML='<span class="status-ornament" aria-hidden="true">✦ ✦ ✦</span><strong></strong><span class="status-ornament" aria-hidden="true">✦ ✦ ✦</span>';
+  weddingStatus.querySelector('strong').textContent=message;
 }
-if(c.mapUrl||dest) $('dirBtn').href=c.mapUrl||('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest));
-else $('dirBtn').classList.add('off');
+function updateCountdownDisplay(){
+  if(!ok||!weddingYMD){cdv('xx','xx','xx','xx');return}
+  const now=new Date(),today=vietnamDateParts(now),todayStamp=calendarDateStamp(today),weddingStamp=calendarDateStamp(weddingYMD);
+  if(todayStamp<weddingStamp){
+    countdownView.hidden=false;weddingStatus.hidden=true;
+    const calendarKey=today.year+'-'+today.month+'-'+today.day;
+    if(calendarKey!==lastCalendarTodayKey){
+      $('mcal').innerHTML=monthCal(weddingYMD.year,weddingYMD.month,today,weddingYMD);
+      lastCalendarTodayKey=calendarKey;
+    }
+    let seconds=Math.max(0,Math.floor((d.getTime()-now.getTime())/1000));
+    const values=[86400,3600,60,1].map(unit=>{const value=Math.floor(seconds/unit);seconds%=unit;return value});
+    cdv(...values);
+    return;
+  }
+  countdownView.hidden=true;weddingStatus.hidden=false;$('mcal').innerHTML='';lastCalendarTodayKey='';
+  if(todayStamp===weddingStamp){
+    renderWeddingStatus('ongoing','Đang diễn ra. . .');
+    return;
+  }
+  const elapsedDays=Math.floor((todayStamp-weddingStamp)/86400000);
+  const message=elapsedDays>=365?`Vậy là đã qua ${Math.floor(elapsedDays/365)} năm...`:`Vậy là đã qua ${elapsedDays} ngày...`;
+  renderWeddingStatus('passed',message);
+}
+if(ok){updateCountdownDisplay();setInterval(updateCountdownDisplay,1000)}
+else{cdv('xx','xx','xx','xx')}
 
-/* Lịch trình */
-$('sched').innerHTML=!c.schedule.length?'<li><span class="tbd">Lịch trình sẽ được cập nhật</span></li>':c.schedule.map((s,i)=>`<li><i>${i+1}.</i><span class="t">${esc(s[0])}</span><span>${esc(s[1])}</span></li>`).join('');
+/* Địa điểm: cùng một địa chỉ/bản đồ cho các sự kiện thuộc bên đang chọn. */
+if(invitationMode==='day26'){
+  $('venueDateConnector').hidden=true;
+  $('mainVenueEvent').hidden=true;
+  $('venueIntro').textContent='Chọn Nhà trai hoặc Nhà gái để xem địa chỉ và bản đồ bữa cơm thân mật.';
+}else{
+  $('venueIntro').textContent='Chọn Nhà trai hoặc Nhà gái để xem thông tin hai buổi và địa điểm tương ứng.';
+}
+const defaultVenueDate='Chủ nhật | ngày 27 tháng 12 năm 2026';
+const defaultVenueLunar='Tức ngày 19 tháng 11 năm Bính Ngọ';
+const mealDate='Thứ Bảy | ngày 26 tháng 12 năm 2026';
+const mealLunar='Tức ngày 18 tháng 11 năm Bính Ngọ';
+const configuredVenues=c.venueLocations||{};
+const defaultGroom={
+  event:'Tiệc cưới',time:'Vào lúc 10 giờ 00 phút',date:defaultVenueDate,lunar:c.lunar||defaultVenueLunar,
+  address:c.address||'Thôn Hang Đùng, Xã Minh Hòa, Tỉnh Phú Thọ',
+  mapQuery:c.mapQuery||'21.260889,105.083194',mapEmbed:c.mapEmbed||'',mapUrl:c.mapUrl||''
+};
+const defaultBride={
+  event:'Lễ Vu quy',time:'Vào lúc 07 giờ 00 phút',date:defaultVenueDate,lunar:defaultVenueLunar,
+  address:'Thôn Phúc Lộc, Xã Thượng Phúc, Thành phố Hà Nội',
+  mapQuery:'20.85119785523258,105.84644359658338',mapEmbed:'',mapUrl:'https://www.google.com/maps/dir/?api=1&destination=20.85119785523258%2C105.84644359658338'
+};
+const venueLocations={
+  groom:{...defaultGroom,...(configuredVenues.groom||{}),meal:{
+    event:'Bữa cơm thân mật',subtitle:'Chung vui mừng lễ cưới',time:'Vào lúc 17 giờ 00 phút',date:mealDate,lunar:mealLunar,
+    ...((configuredVenues.groom&&configuredVenues.groom.meal)||{})
+  }},
+  bride:{...defaultBride,...(configuredVenues.bride||{}),meal:{
+    event:'Bữa cơm thân mật',subtitle:'Chung vui mừng lễ Vu quy',time:'Vào lúc 17 giờ 00 phút',date:mealDate,lunar:mealLunar,
+    ...((configuredVenues.bride&&configuredVenues.bride.meal)||{})
+  }}
+};
+let activeVenue='groom';
+function renderVenueMap(venue){
+  const map=$('venueMap');
+  map.innerHTML='';
+  const destination=String(venue.mapQuery||venue.address||'').trim();
+  if(c.embedMap!==false&&(venue.mapEmbed||destination)){
+    const frame=document.createElement('iframe');
+    frame.title='Google Maps - Địa điểm tổ chức';
+    frame.loading='lazy';
+    frame.referrerPolicy='no-referrer-when-downgrade';
+    frame.allowFullscreen=true;
+    frame.src=venue.mapEmbed||('https://www.google.com/maps?q='+encodeURIComponent(destination)+'&hl=vi&z=16&output=embed');
+    map.appendChild(frame);
+    map.classList.add('live');
+  }else{
+    map.classList.remove('live');
+    map.innerHTML='<p class="sub" style="padding:28px 12px">Bản đồ sẽ được cập nhật.</p>';
+  }
+  const directions=venue.mapUrl||('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destination));
+  $('dirBtn').href=directions;
+  $('dirBtn').classList.toggle('off',!destination);
+}
+function animateVenueCard(){
+  const card=$('venueCombinedCard');
+  card.dataset.side=activeVenue;
+  card.style.animation='none';
+  void card.offsetWidth;
+  card.style.animation='';
+}
+function renderVenue(key){
+  activeVenue=key==='bride'?'bride':'groom';
+  const venue=venueLocations[activeVenue],meal=venue.meal;
+  $('venueSwitch').dataset.selected=activeVenue;
+  $('venueSwitch').querySelectorAll('[data-venue]').forEach(button=>{
+    const selected=button.dataset.venue===activeVenue;
+    button.setAttribute('aria-pressed',String(selected));
+    button.classList.toggle('is-active',selected);
+  });
+
+  // Sự kiện 01: bữa cơm thân mật ngày 26/12.
+  $('mealEvent').textContent='BỮA CƠM THÂN MẬT';
+  $('mealSubtitle').textContent=meal.subtitle||'Chung vui mừng ngày lễ';
+  $('mealTime').textContent=meal.time||'Vào lúc 17 giờ 00 phút';
+  $('mealDate').textContent=meal.date||mealDate;
+  $('mealLunar').textContent=meal.lunar||mealLunar;
+
+  // Sự kiện 02: tiệc cưới hoặc lễ Vu quy ngày 27/12.
+  $('vEvent').textContent=venue.event||'Sự kiện chính';
+  $('vSubtitle').textContent=activeVenue==='groom'?'Ngày vui trọng đại':'Mừng ngày Vu quy';
+  $('vTime').textContent=venue.time||'';
+  $('vDate').textContent=venue.date||defaultVenueDate;
+  $('vLunar').textContent=venue.lunar||defaultVenueLunar;
+
+  // Địa chỉ và bản đồ dùng chung một lần cho cả hai sự kiện của bên đang chọn.
+  $('venueAddress').textContent=venue.address||'Địa chỉ sẽ được cập nhật';
+  renderVenueMap(venue);
+  animateVenueCard();
+}
+$('venueSwitch').addEventListener('click',event=>{
+  const button=event.target.closest('[data-venue]');
+  if(button)renderVenue(button.dataset.venue);
+});
+let venuePointerStart=null,suppressVenueClickUntil=0;
+$('venueSwitch').addEventListener('pointerdown',event=>{venuePointerStart={x:event.clientX,y:event.clientY};},{passive:true});
+$('venueSwitch').addEventListener('pointerup',event=>{
+  if(!venuePointerStart)return;
+  const dx=event.clientX-venuePointerStart.x,dy=event.clientY-venuePointerStart.y;
+  venuePointerStart=null;
+  if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy)){
+    renderVenue(dx<0?'bride':'groom');
+    suppressVenueClickUntil=Date.now()+450;
+  }
+},{passive:true});
+$('venueSwitch').addEventListener('pointercancel',()=>{venuePointerStart=null;},{passive:true});
+$('venueSwitch').addEventListener('click',event=>{
+  if(Date.now()<suppressVenueClickUntil){event.preventDefault();event.stopImmediatePropagation();}
+},true);
+$('venueSwitch').addEventListener('keydown',event=>{
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();
+    const next=event.key==='ArrowLeft'?'groom':'bride';
+    renderVenue(next);
+    $('venueSwitch').querySelector('[data-venue="'+next+'"]').focus();
+  }
+});
+renderVenue('groom');
+
+/* Lịch trình: thiệp đầy đủ có mốc ngày 26 và timeline ngày 27; thiệp riêng ngày 26 chỉ hiện buổi thân mật. */
+const renderSchedule=()=>{
+  if(invitationMode==='day26'){
+    $('scheduleHeading').textContent='Lịch trình bữa cơm thân mật';
+    $('mealScheduleHighlight').hidden=true;
+    $('scheduleDayCaption').hidden=true;
+    $('sched').innerHTML='<li class="schedule-single-item"><i>17:00</i><span class="t">26/12</span><span>Bữa cơm thân mật · Thứ Bảy, ngày 26/12/2026</span></li>';
+    return;
+  }
+  $('scheduleHeading').textContent='Lịch trình các ngày tổ chức';
+  $('mealScheduleHighlight').hidden=false;
+  $('scheduleDayCaption').hidden=false;
+  const list=Array.isArray(c.schedule)?c.schedule:[];
+  $('sched').innerHTML=!list.length
+    ?'<li><span class="tbd">Lịch trình ngày 27 sẽ được cập nhật</span></li>'
+    :list.map((item,i)=>`<li><i>${i+1}.</i><span class="t">${esc(item[0])}</span><span>${esc(item[1])}</span></li>`).join('');
+};
+renderSchedule();
+schedulePromise.then(remoteSchedule=>{
+  if(invitationMode==='full'&&Array.isArray(remoteSchedule)){
+    c.schedule=remoteSchedule;
+    renderSchedule();
+  }
+});
 
 /* Ảnh - tự động phân loại dọc/ngang */
 const n=Math.min(c.photos.length||3,3);
@@ -453,6 +861,9 @@ for(let i=0;i<n;i++){
   if(c.photos[i]){
     const img=document.createElement('img');
     img.alt='Ảnh cưới';
+    img.loading='lazy';
+    img.decoding='async';
+    img.fetchPriority='low';
     img.onload=function(){
       // Phân loại ảnh dựa vào tỷ lệ thực tế
       if(this.naturalWidth>this.naturalHeight){
@@ -470,43 +881,71 @@ for(let i=0;i<n;i++){
 
 $('moreBtn').hidden=!c.albumUrl; if(c.albumUrl) $('moreBtn').href=c.albumUrl;
 
-/* Mừng cưới: mã QR hai bên (đặt file ảnh qr-nhatrai.png, qr-nhagai.png cạnh index.html hoặc sửa đường dẫn trong cấu hình) */
-try{ [['groom','Nhà trai'],['bride','Nhà gái']].forEach(([k,t])=>{
-  const q=(c.qr||{})[k]||{}, d=document.createElement('div'); d.className='qrc';
-  const h=document.createElement('h3'); h.textContent='Mừng cưới '+t; d.appendChild(h);
-  const im=document.createElement('div'); im.className='qimg'; const none=()=>{im.innerHTML='<span>Mã QR sẽ được cập nhật</span>'};
-  if(q.img){const i=document.createElement('img'); i.alt='Mã QR chuyển khoản '+t; i.onerror=none; i.src=q.img; im.appendChild(i)} else none();
-  d.appendChild(im);
-  const info=[q.holder,q.bank,q.number].filter(Boolean).join(' · ');
-  if(info){const p=document.createElement('p'); p.className='sub'; p.textContent=info; d.appendChild(p)}
-  if(q.number){const b=document.createElement('button'); b.type='button'; b.className='btn'; b.textContent='Sao chép số tài khoản';
-    b.onclick=async()=>{try{await navigator.clipboard.writeText(q.number);b.textContent='Đã sao chép'}catch(e){b.textContent='Hãy chép số ở trên'}setTimeout(()=>b.textContent='Sao chép số tài khoản',2500)}; d.appendChild(b)}
-  $('qrs').appendChild(d)})}catch(e){}
-
 /* Phong thư: kéo lên (hoặc cuộn / chạm / phím) để mở */
 (function(){
   const env=$('env'), ev=$('ev'), fl=$('fl'); let y0=null, opened=false;
   const root=document.documentElement; root.style.overflow='hidden'; document.body.classList.add('pre');
   const reset=()=>{y0=null;ev.style.transform='';fl.style.transform=''};
   function open(){ if(opened) return; opened=true; reset(); env.classList.add('open');
-    setTimeout(()=>{env.classList.add('done');root.style.overflow='';window.scrollTo(0,0);document.body.classList.replace('pre','opened');petals();setTimeout(startAuto,1800)},2700);
+    // Bắt đầu nhạc ngay trong thao tác mở thiệp để trình duyệt nhận diện đây là tương tác của khách.
+    requestDefaultMusicAutoplay();
+    setTimeout(()=>{env.classList.add('done');root.style.overflow='';window.scrollTo(0,0);document.body.classList.replace('pre','opened');petals();$('musicDock').hidden=false;setTimeout(startAuto,1800)},2700);
     setTimeout(()=>env.remove(),3700); }
   env.addEventListener('pointerdown',e=>{y0=e.clientY});
   env.addEventListener('pointermove',e=>{ if(y0===null||opened) return; const dy=y0-e.clientY;
     if(dy>0){ev.style.transform='translateY('+(-Math.min(dy,60)/3)+'px)';fl.style.transform='rotateX('+Math.min(dy,100)*.5+'deg)'}
     if(dy>70) open(); });
-  env.addEventListener('pointerup',reset); env.addEventListener('pointercancel',reset);
+  env.addEventListener('pointerup',e=>{
+    const wasTap=y0!==null&&Math.abs(e.clientY-y0)<12;
+    reset();
+    // Chạm trực tiếp vào phong thư cũng mở thiệp; kéo lên vẫn giữ nguyên thao tác cũ.
+    if(wasTap&&!opened)open();
+  }); env.addEventListener('pointercancel',reset);
   env.addEventListener('wheel',e=>{if(e.deltaY>10) open()},{passive:true});
   $('eBtn').addEventListener('click',open);
   addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','Enter',' '].includes(e.key)) open()});
 })();
 
-/* Cánh hoa rơi */
-function petals(){ if(c.petals===false||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const w=document.createElement('div'); w.id='petals';
-  for(let i=0;i<16;i++){const p=document.createElement('i');
-    p.style.cssText='left:'+(Math.random()*100)+'%;--s:'+(8+Math.random()*10)+'px;--d:'+(9+Math.random()*9)+'s;--w:'+(Math.random()*8)+'s;--x:'+(-60+Math.random()*120)+'px';w.appendChild(p)}
-  document.body.appendChild(w)}
+/* Cánh hoa rơi xuyên suốt chiều cao trang, không bám cố định vào viewport */
+function petals(){
+  if(c.petals===false||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if(document.getElementById('petals')) return;
+  const layer=document.createElement('div'); layer.id='petals'; layer.setAttribute('aria-hidden','true');
+  document.body.appendChild(layer);
+  const count=Math.min(28,Math.max(18,Math.round(window.innerWidth/24)));
+  for(let i=0;i<count;i++){
+    const p=document.createElement('i');
+    p.style.setProperty('--start-x',(Math.random()*100)+'%');
+    p.style.setProperty('--s',(7+Math.random()*10)+'px');
+    p.style.setProperty('--o',(0.22+Math.random()*0.22).toFixed(2));
+    p.style.setProperty('--x1',(-55+Math.random()*110)+'px');
+    p.style.setProperty('--x2',(-75+Math.random()*150)+'px');
+    p.style.setProperty('--x3',(-65+Math.random()*130)+'px');
+    p.style.setProperty('--x4',(-90+Math.random()*180)+'px');
+    layer.appendChild(p);
+  }
+  const resize=()=>{
+    const height=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,window.innerHeight);
+    const seconds=Math.max(20,Math.min(48,height/185));
+    layer.style.setProperty('--petal-page-height',height+'px');
+    layer.style.height=height+'px';
+    layer.querySelectorAll('i').forEach(p=>{
+      p.style.setProperty('--d25',(height*.25)+'px');
+      p.style.setProperty('--d50',(height*.50)+'px');
+      p.style.setProperty('--d75',(height*.75)+'px');
+      p.style.setProperty('--d100',(height+100)+'px');
+      const duration=seconds*(.88+Math.random()*.28);
+      p.style.setProperty('--duration',duration+'s');
+      p.style.setProperty('--delay',(-Math.random()*duration)+'s');
+    });
+  };
+  resize();
+  window.addEventListener('resize',resize,{passive:true});
+  if('ResizeObserver' in window){
+    const ro=new ResizeObserver(()=>resize());
+    const content=document.querySelector('.card'); if(content)ro.observe(content);
+  }
+}
 
 /* Minigame lật hình tìm cặp */
 try{(function(){
@@ -532,12 +971,24 @@ try{(function(){
  $('gReset').onclick=reset;reset();
 })()}catch(e){}
 
-/* Tự cuộn khi mở thiệp, chạm hoặc cuộn thì dừng và hiện menu nhanh */
+/* Tự cuộn khi mở thiệp, chạm hoặc cuộn thì dừng và hiện nút menu */
 const auto={on:false,last:0,pos:0,expect:0};
 const REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function showNav(on){$('qnav').hidden=!on;document.body.classList.toggle('hasnav',on)}
+function setMenuOpen(open){
+  const nav=$('qnav'),panel=$('qpanel'),toggle=$('qToggle');
+  nav.classList.toggle('is-open',open);
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute('aria-label',open?'Đóng menu':'Mở menu');
+  panel.setAttribute('aria-hidden',String(!open));
+  panel.inert=!open;
+}
+function showNav(on){
+  if(!on)setMenuOpen(false);
+  $('qnav').hidden=!on;
+  document.body.classList.toggle('hasnav',on);
+}
 function stopAuto(show){ if(auto.on){auto.on=false;document.documentElement.style.scrollBehavior=''}
-  $('qplay').textContent='▶ Tự cuộn'; if(show)showNav(true)}
+  if(show)showNav(true)}
 function startAuto(){ const sp=c.autoScrollSpeed===undefined?40:+c.autoScrollSpeed;
   if(auto.on)return; if(REDUCED||!(sp>0)){showNav(true);return}
   auto.on=true;auto.last=0;auto.pos=window.scrollY;auto.expect=auto.pos;
@@ -550,11 +1001,209 @@ function startAuto(){ const sp=c.autoScrollSpeed===undefined?40:+c.autoScrollSpe
    if(auto.pos>=max-1){stopAuto(true);return}
    requestAnimationFrame(step)})}
 ['wheel','touchstart','touchmove','mousedown'].forEach(ev=>addEventListener(ev,()=>{if(auto.on)stopAuto(true)},{passive:true}));
-addEventListener('keydown',e=>{if(auto.on&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))stopAuto(true)});
-$('qnav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='qplay'){startAuto();return}
-  if(b.id==='qx'){showNav(false);return}
-  const t=document.getElementById(b.dataset.t);if(t){t.scrollIntoView({behavior:'smooth',block:'start'})}});
+addEventListener('keydown',e=>{
+  if(auto.on&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))stopAuto(true);
+  if(e.key==='Escape'&&!$('qnav').hidden)setMenuOpen(false);
+  if(e.key==='Escape')setMusicPanelOpen(false);
+});
+$('qnav').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='qToggle'){setMusicPanelOpen(false);setMenuOpen(!$('qnav').classList.contains('is-open'));return}
+  if(b.id==='qTheme'){toggleWeddingTheme();setMenuOpen(false);return}
+  if(b.id==='qplay'){setMenuOpen(false);startAuto();return}
+  const t=document.getElementById(b.dataset.t);
+  if(t){setMenuOpen(false);t.scrollIntoView({behavior:'smooth',block:'start'})}
+});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#qnav'))setMenuOpen(false);if(!e.target.closest('#musicDock'))setMusicPanelOpen(false)});
+
+/* Trình phát nhạc: đọc musics/manifest.json (trình duyệt không thể tự liệt kê file trong thư mục) */
+const musicAudio=$('musicAudio');
+const musicState={tracks:[],current:-1,autoplay:true,shuffle:false,repeat:false,singleLoop:false,queue:[],position:0,playing:false,invitationOpened:false,pendingAutoplay:false,autoplayStarted:false,needsUserGesture:false};
+const musicEls={dock:$('musicDock'),panel:$('musicPanel'),toggle:$('musicToggle'),list:$('musicTrackList'),empty:$('musicEmpty'),now:$('musicNow'),status:$('musicStatus'),play:$('musicPlayPause'),autoplay:$('musicAutoplay'),shuffle:$('musicShuffle'),repeat:$('musicRepeat')};
+setMusicSwitch(musicEls.autoplay,true);
+function setMusicPanelOpen(open){
+  if(!musicEls.dock)return;
+  musicEls.dock.classList.toggle('is-open',open);
+  musicEls.toggle.setAttribute('aria-expanded',String(open));
+  musicEls.toggle.setAttribute('aria-label',open?'Đóng menu âm nhạc':'Mở menu âm nhạc');
+  musicEls.panel.setAttribute('aria-hidden',String(!open));
+  musicEls.panel.inert=!open;
+}
+function setMusicStatus(text){musicEls.status.textContent=text}
+function setMusicSwitch(el,on){el.setAttribute('aria-checked',String(!!on))}
+function musicTrackNumber(track,index){return Number(track.number)||index+1}
+function trackTitle(track){return String(track.title||'Bài hát').trim()||'Bài hát'}
+function trackArtist(track){return String(track.artist||'Chưa cập nhật').trim()||'Chưa cập nhật'}
+function syncMusicUI(){
+  musicEls.dock.classList.toggle('is-playing',musicState.playing);
+  musicEls.play.disabled=!musicState.tracks.length;
+  musicEls.play.textContent=musicState.playing?'Tạm dừng':'Phát';
+  setMusicSwitch(musicEls.autoplay,musicState.autoplay);
+  setMusicSwitch(musicEls.shuffle,musicState.shuffle);
+  setMusicSwitch(musicEls.repeat,musicState.repeat);
+  [...musicEls.list.querySelectorAll('.music-track')].forEach(el=>{
+    const active=Number(el.dataset.index)===musicState.current;
+    el.classList.toggle('is-current',active);
+    el.setAttribute('aria-current',active?'true':'false');
+  });
+}
+function renderMusicTracks(){
+  musicEls.list.querySelectorAll('.music-track').forEach(el=>el.remove());
+  if(!musicState.tracks.length){musicEls.empty.hidden=false;return}
+  musicEls.empty.hidden=true;
+  musicState.tracks.forEach((track,index)=>{
+    const button=document.createElement('button');button.type='button';button.className='music-track';button.dataset.index=String(index);
+    const label=document.createElement('span');label.className='music-track-name';
+    label.textContent='[ '+musicTrackNumber(track,index)+' ] '+trackTitle(track)+' | Tác giả: '+trackArtist(track);
+    button.append(label);musicEls.list.appendChild(button);
+  });
+  syncMusicUI();
+}
+function shuffleArray(values){
+  const arr=[...values];
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+  return arr;
+}
+function musicUrl(track){
+  const file=String(track.file||'').replace(/\\/g,'/');
+  return new URL('musics/'+file.split('/').map(encodeURIComponent).join('/'),document.baseURI).href;
+}
+async function playMusicIndex(index,loopOne){
+  const track=musicState.tracks[index];if(!track)return;
+  musicState.current=index;musicState.singleLoop=!!loopOne;
+  musicAudio.loop=musicState.singleLoop;
+  musicEls.now.textContent=musicTrackNumber(track,index)+'. '+trackTitle(track)+' · '+trackArtist(track);
+  setMusicStatus('Đang tải bài hát…');
+  try{
+    musicAudio.src=musicUrl(track);musicAudio.load();
+    await musicAudio.play();
+    musicState.needsUserGesture=false;
+  }catch(err){
+    musicState.playing=false;
+    if(err&&err.name==='NotAllowedError'){
+      musicState.needsUserGesture=true;
+      setMusicStatus('Trình duyệt đang chặn tự phát. Chạm một lần vào thiệp để bật nhạc.');
+    }else{
+      setMusicStatus('Không phát được file nhạc. Hãy kiểm tra file MP3 và manifest.');
+    }
+    syncMusicUI();
+    return;
+  }
+  syncMusicUI();
+}
+function playSelectedTrack(index){
+  musicState.autoplay=false;musicState.pendingAutoplay=false;musicState.autoplayStarted=false;
+  musicState.singleLoop=true;musicState.queue=[];musicState.position=0;
+  setMusicSwitch(musicEls.autoplay,false);
+  playMusicIndex(index,true);
+}
+function makeMusicCycle(){
+  const indexes=musicState.tracks.map((_,i)=>i);
+  musicState.queue=musicState.shuffle?shuffleArray(indexes):indexes;
+  musicState.position=0;
+}
+function startMusicPlaylist(){
+  if(!musicState.tracks.length){musicState.pendingAutoplay=true;setMusicStatus('Đang chờ danh sách nhạc…');return}
+  musicState.pendingAutoplay=false;musicState.autoplay=true;musicState.autoplayStarted=true;musicState.singleLoop=false;
+  makeMusicCycle();setMusicSwitch(musicEls.autoplay,true);
+  playMusicIndex(musicState.queue[0],false);
+}
+function requestDefaultMusicAutoplay(){
+  musicState.invitationOpened=true;
+  if(!musicState.autoplay||musicState.autoplayStarted)return;
+  musicState.pendingAutoplay=true;
+  if(musicState.tracks.length)startMusicPlaylist();
+  else setMusicStatus('Đang chuẩn bị danh sách nhạc…');
+}
+async function resumeMusicAfterGesture(){
+  if(!musicState.needsUserGesture||!musicState.autoplay)return;
+  musicState.needsUserGesture=false;
+  try{
+    if(musicAudio.src){await musicAudio.play();setMusicStatus('Đang phát');}
+    else if(musicState.tracks.length&&musicState.pendingAutoplay)startMusicPlaylist();
+  }catch(err){
+    musicState.needsUserGesture=true;
+    setMusicStatus('Trình duyệt vẫn chưa cho phép phát nhạc. Hãy chạm nút Phát.');
+  }
+}
+function stopMusicPlaylist(){
+  musicState.autoplay=false;musicState.autoplayStarted=false;musicState.pendingAutoplay=false;musicState.singleLoop=false;musicAudio.pause();
+  setMusicSwitch(musicEls.autoplay,false);setMusicStatus('Đã phát hết danh sách.');syncMusicUI();
+}
+function nextMusicInPlaylist(){
+  if(musicState.position+1<musicState.queue.length){musicState.position++;playMusicIndex(musicState.queue[musicState.position],false);return}
+  if(musicState.repeat){makeMusicCycle();playMusicIndex(musicState.queue[0],false);return}
+  stopMusicPlaylist();
+}
+function toggleMusicAutoplay(){
+  if(!musicState.tracks.length){setMusicStatus('Hãy thêm MP3 vào thư mục musics trước.');return}
+  if(!musicState.autoplay){startMusicPlaylist();return}
+  musicState.autoplay=false;musicState.autoplayStarted=false;musicState.pendingAutoplay=false;musicState.singleLoop=true;musicAudio.loop=true;
+  setMusicSwitch(musicEls.autoplay,false);setMusicStatus('Đang lặp lại bài hiện tại.');syncMusicUI();
+}
+function toggleMusicShuffle(){
+  musicState.shuffle=!musicState.shuffle;setMusicSwitch(musicEls.shuffle,musicState.shuffle);
+  if(musicState.autoplay&&musicState.queue.length){
+    const played=musicState.queue.slice(0,musicState.position+1);
+    const remaining=musicState.queue.slice(musicState.position+1);
+    const next=musicState.shuffle?shuffleArray(remaining):remaining.sort((a,b)=>musicTrackNumber(musicState.tracks[a],a)-musicTrackNumber(musicState.tracks[b],b));
+    musicState.queue=[...played,...next];
+  }
+  setMusicStatus(musicState.shuffle?'Xáo trộn đã bật. Mỗi bài chỉ phát một lần trong mỗi vòng.':'Đã tắt xáo trộn.');
+}
+function toggleMusicRepeat(){
+  musicState.repeat=!musicState.repeat;setMusicSwitch(musicEls.repeat,musicState.repeat);
+  setMusicStatus(musicState.repeat?'Lặp lại danh sách đã bật.':'Danh sách sẽ dừng sau bài cuối.');
+}
+function parseMusicFilename(file){
+  const modern=String(file).match(/^(\d+)\.(.+)\s+-\s+(.+)\.mp3$/i);
+  if(modern)return {number:Number(modern[1]),title:modern[2].trim(),artist:modern[3].trim()};
+  // Tương thích các file cũ dạng "1.tên bài.mp3"; tác giả sẽ hiện là Chưa cập nhật.
+  const legacy=String(file).match(/^(\d+)\.(.+)\.mp3$/i);
+  if(legacy)return {number:Number(legacy[1]),title:legacy[2].trim(),artist:''};
+  return null;
+}
+async function loadMusicManifest(){
+  try{
+    const response=await fetch('musics/manifest.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('manifest missing');
+    const data=await response.json();
+    const raw=Array.isArray(data)?data:(Array.isArray(data.tracks)?data.tracks:[]);
+    musicState.tracks=raw.map(item=>typeof item==='string'?{file:item}:{...item}).map(item=>{
+      const file=String(item.file||'');
+      if(!file||file.includes('..')||file.includes('/')||file.includes('\\'))return null;
+      const parsed=parseMusicFilename(file);if(!parsed)return null;
+      return {file,number:Number(item.number)||parsed.number,title:String(item.title||parsed.title).trim(),artist:String(item.artist||parsed.artist||'').trim()};
+    }).filter(Boolean).sort((a,b)=>a.number-b.number||a.file.localeCompare(b.file,'vi'));
+    renderMusicTracks();
+    if(musicState.tracks.length){
+      setMusicStatus('Có '+musicState.tracks.length+' bài hát sẵn sàng.');
+      if(musicState.invitationOpened&&musicState.autoplay&&musicState.pendingAutoplay)startMusicPlaylist();
+    }else setMusicStatus('Chưa có file MP3 đúng định dạng trong thư mục musics.');
+  }catch(err){
+    musicState.tracks=[];renderMusicTracks();setMusicStatus('Chưa tìm thấy musics/manifest.json.');
+  }
+}
+musicEls.toggle.addEventListener('click',()=>{setMenuOpen(false);setMusicPanelOpen(!musicEls.dock.classList.contains('is-open'))});
+$('musicClose').addEventListener('click',()=>setMusicPanelOpen(false));
+musicEls.list.addEventListener('click',e=>{const button=e.target.closest('.music-track');if(button)playSelectedTrack(Number(button.dataset.index))});
+musicEls.autoplay.addEventListener('click',toggleMusicAutoplay);
+musicEls.shuffle.addEventListener('click',toggleMusicShuffle);
+musicEls.repeat.addEventListener('click',toggleMusicRepeat);
+musicEls.play.addEventListener('click',async()=>{
+  if(!musicState.tracks.length)return;
+  if(!musicAudio.paused){musicAudio.pause();return}
+  if(!musicAudio.src){if(musicState.autoplay)startMusicPlaylist();else playSelectedTrack(Math.max(0,musicState.current));return}
+  try{await musicAudio.play();musicState.needsUserGesture=false;setMusicStatus('Đang phát.')}catch(err){setMusicStatus('Trình duyệt chưa cho phép phát. Hãy thử chạm Phát lần nữa.')}
+});
+musicAudio.addEventListener('play',()=>{musicState.playing=true;musicState.needsUserGesture=false;setMusicStatus('Đang phát');syncMusicUI()});
+musicAudio.addEventListener('pause',()=>{musicState.playing=false;if(musicState.current>=0&&musicAudio.currentTime>0)setMusicStatus('Đã tạm dừng');syncMusicUI()});
+musicAudio.addEventListener('waiting',()=>setMusicStatus('Đang tải dữ liệu âm thanh…'));
+musicAudio.addEventListener('error',()=>{musicState.playing=false;setMusicStatus('Không tải được file. Kiểm tra tên file trong manifest.');syncMusicUI()});
+musicAudio.addEventListener('ended',()=>{if(musicState.autoplay&&!musicState.singleLoop)nextMusicInPlaylist()});
+// Nếu trình duyệt chặn autoplay ở thao tác mở phong thư, lần chạm kế tiếp trên thiệp sẽ thử phát lại.
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#musicDock'))resumeMusicAfterGesture()});
+loadMusicManifest();
 
 /* Hiệu ứng hiện dần */
 const els=document.querySelectorAll('.rv');
